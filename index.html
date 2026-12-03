@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahi Bhartia — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#292a2c; --nav:#3a3a3a; --grey:#aaa; --line:#e4e4e4;
+    --accent:#111;
+    --side:4vw;            /* page side margin */
+    --col-l:19vw; --col-w:62vw;  /* project text column */
+    --expo:cubic-bezier(.87,0,.13,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scrollbar-gutter:stable}
+  body{font-family:Montserrat,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 1.1vw;background:#fff;font-size:17px}
+  header .logo{color:#111;font-weight:600;white-space:nowrap}
+  header nav{display:flex;gap:clamp(18px,2.4vw,34px)}
+  header nav a{color:var(--nav);transition:color .2s,background .25s;padding:3px 10px;margin:0 -10px;border-radius:1em}
+  header nav a:hover{background:#fdf78e}
+  header nav a:hover,header nav a.on{color:#111;font-weight:600}
+  header nav a{display:inline-grid}header nav a::after{content:attr(data-label);font-weight:600;height:0;visibility:hidden;overflow:hidden}
+
+  /* loading bar */
+  #bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);z-index:40;transform:translateX(-100%);opacity:0}
+
+  /* pages + transition */
+  #stage{position:relative}
+  .page{background:#fff;min-height:100vh;padding-top:62px}
+  .page.moving{position:fixed;left:0;right:0;will-change:transform;transition:transform 1s var(--expo)}
+
+  /* homepage index */
+  .intro{text-align:center;font-size:18px;line-height:1.55;padding:52px 20px 0;max-width:820px;margin:0 auto}
+  .intro a{color:var(--accent)}
+  .bigintro{font-weight:400;font-size:clamp(30px,4.3vw,66px);line-height:1.22;letter-spacing:-.025em;width:80%;max-width:1240px;margin:0 auto;padding:70px 0 0}
+  .bigintro mark{background:#fdf78e;color:inherit;padding:0 .22em;border-radius:1em}
+  .chip{display:inline-block;width:1.55em;height:.95em;vertical-align:-.08em;border:1.5px solid #111;border-radius:.16em;overflow:hidden;margin:0 .06em;transition:transform .3s}
+  .chip img{width:100%;height:100%;object-fit:cover;display:block}
+  .chip:hover{transform:scale(1.08) rotate(-2deg)}
+  .index{position:relative;margin:0 var(--side)}
+  .index{display:flex;flex-direction:column;align-items:center;padding:8vw 0 6vw}
+  .thumb{position:relative;width:60%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;display:block;margin-bottom:16vw}.thumb:last-child{margin-bottom:0}
+  .thumb.r,.thumb.l{left:auto}
+  
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s,opacity .3s}
+  .thumb .still{object-fit:contain;padding:4% 14%;mix-blend-mode:multiply}
+  .thumb .still.photo{object-fit:cover;padding:0;mix-blend-mode:normal}
+  .thumb .hov{object-fit:cover;opacity:0}
+  .thumb:hover .hov{opacity:1;transform:scale(1.15)}
+  .thumb:hover .still{opacity:0}
+  .reveal{opacity:0;transform:translateY(50px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.75,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* project page */
+  .proj{margin-left:var(--col-l);width:var(--col-w);padding-top:78px}
+  .proj .hero{border-radius:4px;overflow:hidden}
+  .proj .hero img{width:100%;max-height:80vh;object-fit:contain;background:#fff}
+  .proj h1{font-weight:400;font-size:38px;line-height:1.1;margin:110px 0 30px}
+  .proj .team{color:var(--grey);line-height:1.6}
+  .proj .when{color:var(--ink);line-height:1.5}
+  .proj .meta{margin-top:10px}
+  .proj .meta .tags{margin-top:14px}
+  .proj .text{margin-top:40px;max-width:625px}
+  .proj .text p{line-height:1.39;margin-bottom:20px}
+  .proj .tags{color:var(--grey)}
+  .proj figure{margin-top:120px}
+  .proj figure img{width:100%;border-radius:4px}
+  .proj figcaption{margin-top:28px;line-height:1.39;max-width:625px}
+  .spacer{height:14vh}
+  .projbg{margin-top:-62px;padding-top:62px}
+  .onum{color:var(--grey);font-size:14px;margin-top:130px}
+  .oq{margin:110px 0 0;font-weight:700;font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.015em}
+  .plogo{text-align:center}.plogo img{width:min(300px,60%);mix-blend-mode:multiply;margin:0 auto}
+  .sub b{font-weight:600}
+  .pairnat{display:grid;grid-template-columns:.8fr 1.5fr;gap:14px;margin-top:40px;align-items:end}.pairnat img{width:100%;height:auto;border-radius:4px}
+  .src{color:var(--grey);font-size:13px;margin-top:14px}
+  .lab{font-weight:500;font-size:18px;margin:54px 0 14px}
+  blockquote{margin:30px 0 0;font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:760px}
+  blockquote span{display:block;font-size:14px;color:var(--grey);margin-top:10px}
+  .collage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:50px}
+  .collage img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+  .collage img.tall{grid-row:span 2}
+  .ostats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+  .ostats.three{grid-template-columns:repeat(3,1fr)}
+  .ostats div{border-top:1px solid var(--ink);padding-top:14px}
+  .ostats b{display:block;font-weight:400;font-size:clamp(34px,3.6vw,54px);letter-spacing:-.02em;line-height:1.05;margin-bottom:10px}
+  .ostats span{line-height:1.45}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin:34px 0 0}
+  .quotes p{font-size:20px;line-height:1.3;color:#555}
+  .quotes p.big{grid-column:1/-1;font-size:clamp(28px,3vw,44px);color:var(--ink);margin-top:14px}
+  .kgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kgrid3 img{width:100%;aspect-ratio:7/8;object-fit:cover;border-radius:4px}
+  .kmat{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center;margin-top:10px}.kmat img{width:100%;height:auto;display:block}
+  .kitem{border-top:1px solid var(--ink);padding:14px 0 26px}.kitem b{display:block;font-weight:400;font-size:28px;margin-bottom:6px}
+  .kfoot{color:var(--grey);line-height:1.45}
+  .kpair img{object-fit:contain!important}
+  .sswatch{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:560px;margin-top:10px}
+  .sswatch span{padding:22px;text-align:center}.sswatch .a{background:#d9cbb2}.sswatch .b{background:#ffe600}.sswatch i{font-style:normal;font-size:28px;padding:0 14px}
+  .ssk img{object-fit:contain!important;background:#fff}
+  .sspro{display:grid;grid-template-columns:1.6fr .6fr;gap:40px;align-items:end;margin-top:40px}.sspro img{width:100%;height:auto}
+  .ssteps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}.ssteps figure{margin:0}.ssteps img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:4px;display:block}
+  .ssteps figcaption,.proj figcaption{margin-top:10px;font-weight:500}
+  .olist{list-style:none;counter-reset:o;margin-top:6px;max-width:680px}
+  .olist li{padding:16px 0;border-bottom:1px solid rgba(0,0,0,.12);line-height:1.45}
+  .olist b{font-weight:500}
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch;margin-top:6px}
+  .ba div{padding:22px;border-radius:4px;background:rgba(255,255,255,.6)}
+  .ba div:last-child{background:#111;color:#fff}
+  .ba span{display:block;font-size:13px;color:var(--grey);margin-bottom:8px}
+  .ba .arrow{background:none!important;align-self:center;font-size:28px;padding:0}
+  .statement{font-size:clamp(22px,2.2vw,32px);line-height:1.3;letter-spacing:-.01em;max-width:760px}
+  .pair2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}.pair2+.pair2,figure+.pair2{margin-top:14px}
+  .pair2 img,.grid3 img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  .grid3 img{aspect-ratio:3/4}
+  .cap2{margin-top:16px;line-height:1.4}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
+  .two div{border-top:1px solid var(--ink);padding-top:14px}
+  .two b{display:block;font-weight:400;font-size:28px}
+  .two span{display:block;color:var(--grey);margin:4px 0 10px}
+  .owork{width:100%;border:0;height:900px;margin-top:10px;display:block}
+  .proj figure.narrow img{width:70%}
+  .sys{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .sys div{flex:1;border:1px solid var(--ink);border-radius:4px;padding:18px}
+  .sys span{display:block;font-size:22px}.sys p{color:#666;margin-top:4px}
+  .sys i{font-style:normal;font-size:22px}
+  .note2{color:var(--grey);margin-top:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center}
+  .grid4 img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+  .grid4 img.cut,.floaty img{object-fit:contain;border-radius:0}
+  .floaty{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:center;margin-top:10px}
+  .floaty.three{grid-template-columns:repeat(3,1fr);margin-top:60px}
+  .floaty.two-up{grid-template-columns:1fr 1fr}
+  .floaty img{width:100%;height:auto}
+  .proj .hero.cut{background:none}.proj .hero.cut img{background:none;max-height:70vh}
+  .molds{width:100%;height:480px;border:0;display:block}
+  .next2{display:inline-block;margin-top:90px;font-weight:600;font-size:clamp(22px,2.2vw,30px);border-bottom:2px solid currentColor}
+  .proj .meta.dark .team,.proj .meta.dark .tags{color:#555}
+  .plogo.big img{width:min(560px,90%)}
+  .eol{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .eol div{border-top:1px solid var(--ink);padding-top:14px}
+  .eol b{display:block;font-weight:600;font-size:20px;margin-bottom:8px}
+  .eol p{line-height:1.45}
+  .shead h2{font-weight:600}
+  .site{scroll-margin-top:90px}
+  .oend{margin:120px 0 0;display:flex;justify-content:center}.oend img{width:min(320px,60%)}
+  /* communication design: stacked browser windows */
+  .sites{width:min(1180px,calc(100% - 2*var(--side)));margin:70px auto 0}
+  .site{margin-bottom:150px}
+  .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
+  .shead h2{font-weight:400;font-size:25px;margin-bottom:6px}
+  .shead p{color:var(--grey);max-width:620px}
+  .shead .ext{white-space:nowrap}
+  .slinks{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .srow{display:grid;grid-template-columns:1fr;gap:16px}
+  .srow.withpack{grid-template-columns:2.2fr 1fr}
+  .win{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column;height:min(72vh,680px)}
+  .win .chrome{flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#f3f3f3;border-bottom:1px solid var(--line);font-size:12px;color:var(--grey)}
+  .win .chrome i{width:9px;height:9px;border-radius:50%;background:#d6d6d6}
+  .win .chrome span{margin-left:10px}
+  .win iframe{flex:1;width:100%;border:0}
+  .win .scroller{flex:1;overflow-y:auto;overscroll-behavior:contain;background:#000}
+  .win .scroller img{width:100%}
+  .pack{display:flex;flex-direction:column;gap:12px;height:min(72vh,680px)}
+  .pack img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:6px}
+  .pack span{color:var(--grey);font-size:13px}
+  .shint{color:var(--grey);font-size:13px;margin-top:10px}
+  .sbody{max-width:700px;line-height:1.5;margin:-6px 0 30px}
+  .pair{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+  .pair img{width:100%;border-radius:6px;border:1px solid var(--line)}
+  .site img.wide{width:100%;border-radius:6px;margin-top:16px}
+  .sitecard{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:30px;background:#f7f7f5;color:var(--grey);font-size:14px}
+  .sitecard b{font-weight:400;font-size:22px;color:var(--ink)}
+  .sitecard:hover b{color:var(--accent)}
+  /* phone frame */
+  .srow.phonerow{grid-template-columns:auto 1fr;align-items:stretch}
+  .phonewrap{display:flex;justify-content:center}
+  .phone{position:relative;width:min(340px,80vw);aspect-ratio:9/19.3;border:11px solid #111;border-radius:48px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+  .phone .notch{position:absolute;top:8px;left:50%;width:88px;height:24px;margin-left:-44px;border-radius:14px;background:#111;z-index:2}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  .phone .scroller{height:100%;overflow-y:auto}
+  .phone .scroller img{width:100%}
+  .phonerow .pack{height:auto}
+  /* zine flipbook */
+  .zinewrap{margin-top:90px}
+  .ztitle{font-size:18px;margin-bottom:26px}
+  .book{position:relative;width:min(760px,100%);aspect-ratio:1210/880;margin:0 auto;perspective:2400px;cursor:pointer;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+  .book.closed-front{transform:translateX(-25%)}
+  .book.closed-back{transform:translateX(25%)}
+  .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+  .leaf.turned{transform:rotateY(-180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.10)}
+  .face img{width:100%;height:100%;object-fit:cover}
+  .face.front{border-radius:0 4px 4px 0}
+  .face.back{transform:rotateY(180deg);border-radius:4px 0 0 4px}
+  .face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 8%)}
+  .face.back::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.08),transparent 8%)}
+  .zctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px;font-size:14px;color:var(--grey)}
+  .zctl button{font-size:18px;color:var(--ink);padding:4px 10px}
+  .zctl button:hover{color:var(--accent)}
+  .zinewrap .shint{text-align:center}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .more img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+  .proj h3.sub{font-weight:400;font-size:25px;margin:140px 0 26px}
+  .proj .hint{color:var(--grey);margin:-10px 0 22px}
+  .proj figure.dots{margin-top:60px}
+  .collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .collage img.big{grid-column:1 / -1}
+  .collage figcaption{grid-column:1 / -1;margin-top:16px}
+  .proj figure.dots img{border-radius:0;width:70%;margin:0 auto}
+  .mood{columns:3;column-gap:12px;margin-top:60px}
+  .mood img{width:100%;border-radius:4px;margin-bottom:12px;break-inside:avoid}
+  .credit{color:var(--grey);font-size:13px;margin-top:14px}
+  .swatches{display:flex;flex-wrap:wrap;gap:22px;margin:0 0 34px}
+  .swatches div{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--grey)}
+  .swatches span{width:64px;height:64px;border-radius:50%;border:1px solid var(--line)}
+  .text b{font-weight:500}
+  a.ext{color:var(--ink);font-weight:600}
+  a.ext:hover{text-decoration:underline}
+  .live{margin:34px 0 16px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+  .live .chrome{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#f3f3f3;border-bottom:1px solid var(--line);font-size:12px;color:var(--grey)}
+  .live .chrome i{width:9px;height:9px;border-radius:50%;background:#d6d6d6}
+  .live .chrome span{margin-left:10px}
+  .live iframe{display:block;width:100%;aspect-ratio:16/10;border:0;background:#000}
+  .livecard{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;aspect-ratio:16/10;color:#fff;font-size:15px}
+  .livecard span{font-size:56px;letter-spacing:.04em}
+  .livecard:hover{color:#ddd}
+  .explode{position:relative;margin-top:10px}
+  .explode .zoom{position:relative;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+  .explode .zoom img{width:100%;border-radius:4px}
+  .hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;z-index:2}
+  .hot i{width:12px;height:12px;border-radius:50%;background:rgba(140,140,140,.55);box-shadow:0 0 0 5px rgba(140,140,140,.2);backdrop-filter:blur(2px);transition:transform .25s,background .25s}
+  .hot:hover i,.hot.on i{background:rgba(90,90,90,.75)}
+  .hot:hover i,.hot.on i{transform:scale(1.35)}
+  .tip{position:absolute;left:calc(100% + 34px);top:50%;transform:translateY(-50%) translateX(-6px);width:220px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.75,.2,1);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .tip b{display:block;font-weight:500;font-size:14px;margin-bottom:2px}
+  .tip::before{content:"";position:absolute;right:100%;top:50%;width:34px;height:1px;background:var(--ink)}
+  .tip.left{left:auto;right:calc(100% + 34px);transform:translateY(-50%) translateX(6px)}
+  .tip.left::before{right:auto;left:100%}
+  .hot:hover .tip,.hot.on .tip{opacity:1;transform:translateY(-50%)}
+  .hot:hover,.hot.on{z-index:5}
+
+  /* about page */
+  .about-intro{margin-left:var(--col-l);width:min(46vw,520px);padding-top:110px;line-height:1.45}
+  .about-intro p{margin-bottom:22px}
+  .about-intro .links a{color:var(--accent)}
+  .about-intro .links a:hover{text-decoration:underline}
+  .gap{height:26vh}
+  .what .muted{color:var(--grey)}
+  .sec{display:grid;grid-template-columns:var(--col-l) 16vw minmax(0,37vw);margin:0 2.4vw;border-top:1px solid var(--line);padding:32px 0}
+  .sec h2{font-weight:400;font-size:25px;line-height:1.15;padding-left:0}
+  .sec .rows{grid-column:2 / 4}
+  .row{display:grid;grid-template-columns:16vw minmax(0,37vw)}
+  .row .yr{padding-top:2px}
+  .row .what{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  .row:last-child .what{border-bottom:0;margin-bottom:0;padding-bottom:4px}
+  .row .what b{font-weight:500;display:block;line-height:1.65}
+  .row .what span{display:block;line-height:1.5}
+  .row .what p{margin-top:12px;line-height:1.45}
+  .sec.compact .row .what{border:0;padding-bottom:0;margin-bottom:14px}
+  .sec.compact .what b{display:inline}
+
+  /* resume page */
+  .resume{margin-left:var(--col-l);width:var(--col-w);padding:78px 0 120px}
+  .resume img{width:100%;border:1px solid var(--line)}
+
+  footer{display:flex;justify-content:space-between;padding:60px 1.1vw 26px;font-size:14px;color:var(--grey)}
+  footer a:hover{color:var(--accent)}
+
+  /* back to top */
+  #top{position:fixed;right:26px;bottom:24px;z-index:25;width:34px;height:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+  #top.show{opacity:1;pointer-events:auto}
+  #top svg{width:100%;height:100%}
+
+  header nav .short{display:none}
+  @media (max-width:760px){
+    :root{--col-l:6vw;--col-w:88vw;--side:6vw}
+    header{font-size:15px;padding:0 4vw;gap:14px}
+    header nav{gap:10px;font-size:13px}.bigintro{width:88%;padding-top:40px}
+    header nav .long{display:none}
+    header nav .short{display:inline}
+    header nav a::after{display:none}
+    .thumb{width:100%;margin-bottom:18vw}
+    .index{height:auto!important;padding-top:14vw}
+    .thumb .hov{display:none}.thumb:hover .still{opacity:1}
+    .proj h1{margin-top:60px}
+    .about-intro{width:88vw}
+    .portrait{margin:10vh 6vw 14vh;width:70vw}
+    .sec{grid-template-columns:1fr;margin:0 6vw;gap:20px}
+    .sec .rows{grid-column:1}
+    .row{grid-template-columns:24vw 1fr}
+    .tip{width:160px}
+    .srow.withpack{grid-template-columns:1fr}
+    .more{grid-template-columns:1fr}
+    .pair{grid-template-columns:1fr}
+    .ostats,.ostats.three,.quotes,.two,.ba{grid-template-columns:1fr}
+    .sys{flex-direction:column;align-items:stretch}.sys i{text-align:center;transform:rotate(90deg)}
+    .grid3{grid-template-columns:1fr 1fr}
+    .kmat{grid-template-columns:1fr!important}.ssteps{grid-template-columns:1fr 1fr}.sspro{grid-template-columns:1fr}.kgrid3{grid-template-columns:1fr 1fr 1fr}
+    .eol{grid-template-columns:1fr}
+    .grid4,.floaty{grid-template-columns:1fr 1fr}.floaty.three{grid-template-columns:1fr 1fr}
+    .collage{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+    .srow.phonerow{grid-template-columns:1fr}
+    .pack{height:auto}
+    .shead{flex-direction:column;align-items:flex-start}
+    .slinks{align-items:flex-start}
+    .mood{columns:2}
+  }
+  @media (prefers-reduced-motion:reduce){.page.moving{transition:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+  <a class="logo" href="#" data-go="">Mahi Bhartia</a>
+  <nav>
+    <a href="#" data-go="" data-label="Industrial Design"><span class="long">Industrial Design</span><span class="short">Industrial</span></a>
+    <a href="#visual" data-go="visual" data-label="Visual Design"><span class="long">Visual Design</span><span class="short">Visual</span></a>
+    <a href="#about" data-go="about" data-label="About">About</a>
+    <a href="#resume" data-go="resume" data-label="Resume">Resume</a>
+  </nav>
+</header>
+<div id="stage"></div>
+<button id="top" aria-label="Back to top"><svg viewBox="0 0 34 20" fill="none" stroke="#292a2c" stroke-width="1.4"><path d="M1 19 L17 3 L33 19"/></svg></button>
+
+<script>
+/* live sites can't load inside Claude's preview; everywhere else, show the real site */
+const IN_CLAUDE=/claude|anthropic/i.test(location.hostname)||location.protocol==="file:";
+/* ================= content ================= */
+const PRODUCT = ["own","deck","eggs","sip","kaafi"];
+const COMMS   = ["own-id","own-app","eggs-web","deck-ui"];
+
+const P = {
+  own:{name:"Own.",bg:"#f3f1ec",still:"img/own-home.jpg",photo:true,hov:"img/own-home-hov.jpg",hero:"img/own-hero.jpg",logo:"img/own-logo.png",
+    team:"Team: Kimaaya Khanduja",when:"6 weeks · Patent in process",tags:"Research / Material Science / Prototyping / CAD / UI/UX",
+    text:["A tactile liner, pad and app that let visually impaired women manage their periods on their own. The liner tells her when her period has started; the pad tells her when it’s time to change. Both answer by touch, with raised dots she can feel from outside her underwear."],
+    figs:[],extra:()=>ownExtra()},
+  deck:{name:"Nothing Deck",bg:"#d8d7d6",still:"img/nd-hero1.jpg",photo:true,hov:"img/nd-hero3.jpg",hero:"img/nd-hero1.jpg",
+    team:"Team: Justin Miller",when:"3 weeks · Concept for Nothing (unaffiliated)",tags:"Research / Prototyping / UI/UX — Fusion, Blender, Figma, Visual Studio Code",
+    text:["Charge it. Split it. Play it.",
+          "Nothing Deck lives on your nightstand or desk. Drop any wireless-charging device on it and it starts charging. Place your phone there and a custom browser interface opens, so you can play separate songs on each speaker, mix them, or run both as a pair for a little weekend DJ-ing.",
+          "Heading out, the speakers come off the charger as portable Bluetooth speakers, and the charger itself can travel with you. A manufacturing-first concept: the whole deck needs only two SKUs."],
+    figs:[["img/nd-hero2.jpg","Two speakers, one charger. The same speaker, rotated, sits on either end."]],
+    extra:()=>deckExtra()},
+  kaafi:{name:"Kaafi",bg:"#dbe6ed",still:"img/kf-home.webp",photo:true,hov:"img/kf-hov2.webp",hero:"img/kf-hero.webp",cutHero:true,
+    team:"",when:"14 weeks",tags:"Research / CAD / 3D Modelling / Rendering / Manufacturing",
+    text:["Kaafi is a portable French press designed for life on the move. It lets you brew a full-bodied cup anywhere, anytime. Kaafi makes sure your perfect brew is always within reach, no matter where your day takes you.",
+          "Unlike current French presses that either require additional equipment or a downgrade to drinking instant coffee, Kaafi is designed to brew and sip, all together. It keeps your coffee hotter for longer and combines a sustainable design with a leak-proof and portable form for on-the-go users."],
+    figs:[],extra:()=>kaafiExtra()},
+  eggs:{bg:"#dfe6d4",name:"Eggsplorers",still:"img/eg-village.webp",photo:true,hov:"img/eg-p-closed.webp",hero:"img/eg-p-open-top.webp",logo:"img/eg-logo.jpg",
+    team:"Something Old Something New · Product Design Studio 3 · Prof. Jessica Fugler",when:"Duration: 10 weeks",tags:"Research / Material Science / Prototyping / CAD / Packaging / UI/UX",metaDark:true,logoBig:true,
+    text:["A DIY eco STEM kit for kids 7+ that turns eggshell waste into a compostable modelling dough. Kids spin the egg, mould their pieces and build a tiny eco-village, learning how materials transform along the way."],
+    figs:[],extra:()=>eggsExtra()},
+  sip:{name:"Sip Safe",bg:"#ece5da",still:"img/ss-read.webp",photo:true,hov:"img/ss-hov.webp",hero:"img/ss-home.webp",
+    team:"",when:"Duration: 14 weeks",tags:"Research / Prototyping / 3D Modelling / Rendering / Testing",
+    text:["A discreet drink tester disguised as a cocktail stirrer and lollipop. It sits in your glass like any other drink accessory, or on your finger. If you’re unsure about your drink, dip the tip: if the colour changes, your drink has been tampered with.",
+          "Sip Safe is packaged like a tampon, so it slips into any bag without a second glance. The lollipop is made with electrolytes, so even when your drink is safe, it helps you stay hydrated. It works quietly in the background, blending into Gen Z rave culture, wherever the night takes you."],
+    figs:[],extra:()=>sipExtra()},
+  "own-id":{name:"Own. identity & packaging",still:"img/owll.jpg",photo:true,hov:"img/owll.jpg",hero:"img/owll.jpg",
+    team:"Team: Kimaaya Khanduja",when:"Part of Own.",tags:"Identity / Packaging / Braille",
+    text:["The packaging carries Own.’s tactile language through to the box: Braille, raised markers and high-contrast black-and-white type, so every pack can be told apart by touch."],figs:[]},
+  "own-app":{name:"Own. app",still:"img/owll-app.jpg",photo:true,hov:"img/owll-app.jpg",hero:"img/owll-app.jpg",
+    team:"Team: Kimaaya Khanduja",when:"Part of Own.",tags:"UI/UX / Accessibility",
+    text:["A voice-first period tracker that asks one question at a time. High contrast, large type set in APHont, and fully usable with a screen reader."],figs:[]},
+  "eggs-web":{name:"Eggsplorers website",still:"img/eggs-web.jpg",photo:true,hov:"img/eggs-web.jpg",hero:"img/eggs-web.jpg",
+    team:"",when:"Part of Eggsplorers",tags:"Web / UI",
+    text:["A parent-facing website that explains the science behind each activity in the kit, so learning continues beyond the box."],figs:[]},
+  "deck-ui":{name:"Nothing Deck interface",still:"img/deck-ui.jpg",photo:true,hov:"img/deck-ui.jpg",hero:"img/deck-ui.jpg",
+    team:"Team: Justin Miller",when:"Part of Nothing Deck",tags:"UI / Interaction",
+    text:["A browser-based DJ interface that opens when a phone is placed on the dock: play, mix and split tracks across both speakers, styled after the Nothing X app."],figs:[]}
+};
+
+const BIO = "Hi, I’m Mahi. Born and raised in Assam, India. Lived and learned in New York. I move through the world as a designer, drawn to texture, light, and the quiet language of objects.";
+const ABOUT = {
+  intro:[
+    "Hi, I’m Mahi, a product designer from Guwahati, in Northeast India.",
+    "I’ve followed my curiosity to New York, London and Paris, and wherever I go I end up working with the materials around me: saree-inspired dresses in Paris, ceramics from clay sourced across London, toys made from eggshells. I treat plastic as if it were as valuable as gold, and use it only when I have to.",
+    "Today I study Product Design, with a concentration in Communication Design, at Parsons. The part of design I love most is where a concept becomes real: choosing materials, testing mechanisms and figuring out how a product works on the inside."
+  ],
+  experience:[
+    ["2025–now","Student Shop Technician at Parsons Making Center","New York, NY","Mentoring around 150 students a week in turning sketches and CAD into buildable wood and metal prototypes."],
+    ["2025–2026","Head of Design at Sukoon — A Wellness Space","Assam, India","Built the brand’s physical and digital design system, and designed and published Align Within, a guided wellness journal that sold 650+ copies."],
+    ["2025","Junior Product Design Intern at Arjun Rathi Design","Mumbai, India","50 luxury glass lighting concepts across 5 projects, three of them taken from concept to client presentation."],
+    ["2025","Product Design Intern at Circular Economy Manufacturing","New York, NY","Recycled-plastic furniture for Governors Island, with around 15 prototypes for an Amazon-funded initiative."],
+    ["2024","Product and Graphic Design Intern at Yaahvi by Nikita Bansal","Delhi, India","Identity, graphics and exhibition collateral for a sustainability-focused product brand’s launch."]
+  ],
+  education:[
+    ["2024–2027","BFA Product Design, Concentration in Communication Design:","Parsons School of Design",", New York"],
+    ["2026","BA (Hons) Product & Furniture Design, Study Abroad:","University of the Arts London",", UK"],
+    ["2022","Dreaming & Draping, Summer School:","Paris College of Art",", France"]
+  ],
+  tools:[
+    ["3D & Rendering","Fusion, SolidWorks, Rhino 3D, AutoCAD, KeyShot"],
+    ["Graphic & UI","Illustrator, InDesign, Figma (UI/UX)"]
+  ],
+  practice:["Problem Identification","Conceptualisation","Prototyping","Sketching","Rendering","3D Modelling","Storytelling","Brand Identity"],
+  published:[
+    ["2025","<b>Align Within</b><span>Designed by Mahi Bhartia, published by Blue Rose Publishers</span>","Hardcover, 100 pages, 5.5 × 8.5 inches"]
+  ],
+  recognition:[
+    ["Autodesk Design & Make Ambassador"],
+    ["Dean’s List, Parsons School of Design"]
+  ]
+};
+
+/* ================= renderers ================= */
+const STEPS=[50,25,25,55,30,50,30,50]; // vertical rhythm between thumbs, in vw (measured from the reference)
+function indexHTML(ids){
+  return `<div class="index" data-ids="${ids.join(",")}">${ids.map((id,i)=>{const p=P[id];
+    return `<a class="thumb reveal ${i%2?"l":"r"}" href="#${id}" data-go="${id}" aria-label="${p.name}">
+      <img class="still${p.photo?" photo":""}" src="${p.still}" alt="${p.name}">
+      ${p.hov!==p.still?`<img class="hov" src="${p.hov}" alt="">`:""}
+    </a>`}).join("")}</div>`;
+}
+function layoutIndex(root){
+  root.querySelectorAll(".index").forEach(ix=>{
+    ix.style.height="";ix.querySelectorAll(".thumb").forEach(t=>t.style.top="");
+  });
+}
+const chip=(id,src)=>`<a class="chip" href="#${id}" data-go="${id}" aria-label="${P[id].name}"><img src="${src}" alt=""></a>`;
+function home(){return `<h1 class="bigintro reveal">Hi, I’m <mark>Mahi</mark> ${chip("own","img/own-home.jpg")} a product designer from Assam, India, now in New York ${chip("eggs","img/eg-village.webp")} drawn to texture, light ${chip("kaafi","img/kf-home.webp")} and the quiet language of objects.</h1>${indexHTML(PRODUCT)}`}
+const SITES=[
+  {name:"Nothing Deck",line:"A browser-based DJ interface for the Nothing Deck: a song per speaker, an equaliser each, and a crossfader to mix them.",
+   url:"https://nothingdeck.netlify.app",shots:["img/deck-ui.jpg"],pack:[]},
+  {name:"Own.",line:"A voice-first period tracker that asks one question at a time, with packaging that speaks Braille.",
+   url:"https://app-own.netlify.app",phone:true,shots:["img/own-screen.jpg"],pack:["img/own-pack-2.jpg"],more:["img/own-pack-1.jpg","img/own-pack-4.jpg","img/own-pack-3.jpg","img/own-pack-5.jpg"]},
+  {name:"Eggsplorers",line:"A parent-facing website and a guidebook zine that walk kids and grown-ups through the eggshell play kit.",
+   url:"https://eggsplorers.netlify.app",shots:["img/eggs-web.jpg"],pack:[],zine:8},
+  {name:"Align Within × Sukoon",line:"The website for Sukoon — A Wellness Space, and Align Within, the guided wellness journal I designed and published with Blue Rose Publishers. 650+ copies sold.",
+   url:"https://sukoonwellnesspace.com",shots:[],pack:["img/aw-2.jpg"],packLabel:"Align Within, a wellness journal",
+   more:["img/aw-1.jpg","img/aw-3.jpg"],
+   links:[["Shop now ↗","https://sukoonwellnesspace.com/product/align/"],["Blue Rose Publishers ↗","https://blueroseone.com/store/product/align-within"]]},
+  {name:"Plan - B leaflet (Unaffiliated)",line:"No Small Print: rethinking how we communicate emergency contraception.",
+   print:true,
+   body:"Emergency contraception is time-sensitive, yet the information that comes with it is often dense, clinical and hard to navigate. This project reimagines the Plan B One-Step leaflet, using visual hierarchy, plain language and clear iconography to make essential medical information easier to understand.",
+   pair:["img/pb-leaflet.jpg","img/pb-hands.jpg"],
+   more:["img/pb-research.jpg","img/pb-hands2.jpg"],note:"Mockups generated with AI."}
+];
+function zineHTML(n){
+  const leaves=[];for(let i=1;i<=n;i+=2)leaves.push([i,i+1]);
+  return `<div class="zinewrap"><p class="ztitle">The guidebook zine</p>
+    <div class="book closed-front" data-n="${leaves.length}" data-at="0">
+      ${leaves.map(([f,b],i)=>`<div class="leaf" style="z-index:${leaves.length-i}" data-i="${i}">
+        <div class="face front"><img src="img/zine-${f}.jpg" alt="Zine page ${f}"></div>
+        <div class="face back"><img src="img/zine-${b}.jpg" alt="Zine page ${b}"></div></div>`).join("")}
+    </div>
+    <div class="zctl"><button data-z="-1" aria-label="Previous page">←</button><span class="zcount">Cover</span><button data-z="1" aria-label="Next page">→</button></div>
+    <p class="shint">Click the pages to flip through</p></div>`;
+}
+function flip(book,dir){
+  const n=+book.dataset.n;let at=+book.dataset.at;const nx=Math.max(0,Math.min(n,at+dir));if(nx===at)return;
+  const leaves=[...book.querySelectorAll(".leaf")];
+  if(dir>0){const l=leaves[at];l.style.zIndex=100;l.classList.add("turned");setTimeout(()=>l.style.zIndex=at+1,450)}
+  else{const l=leaves[nx];l.style.zIndex=100;l.classList.remove("turned");setTimeout(()=>l.style.zIndex=n-nx,450)}
+  book.dataset.at=nx;book.classList.toggle("closed-front",nx===0);book.classList.toggle("closed-back",nx===n);
+  const c=book.parentElement.querySelector(".zcount");c.textContent=nx===0?"Cover":nx===n?"Back cover":`Pages ${nx*2}–${nx*2+1}`;
+}
+document.addEventListener("click",e=>{
+  const z=e.target.closest("[data-z]");if(z){flip(z.closest(".zinewrap").querySelector(".book"),+z.dataset.z);return}
+  const b=e.target.closest(".book");if(!b)return;const r=b.getBoundingClientRect();flip(b,(e.clientX-r.left)>r.width/2?1:-1);
+});
+function comms(){
+  const framed=IN_CLAUDE;
+  return `<p class="intro">Visual Design: websites, interfaces, print and the packaging that goes with them</p>
+  <div class="sites">${SITES.map(x=>`
+    <section class="site reveal" id="site-${x.name.toLowerCase().replace(/[^a-z]/g,"").slice(0,8)}">
+      <div class="shead"><div><h2>${x.name}</h2><p>${x.line}</p></div><div class="slinks">${x.url?`<a class="ext" href="${x.url}" target="_blank" rel="noopener">Visit site ↗</a>`:""}${(x.links||[]).map(([t,u])=>`<a class="ext" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>
+      ${x.print?`<p class="sbody">${x.body}</p><div class="pair">${x.pair.map(p=>`<img src="${p}" alt="${x.name}" loading="lazy">`).join("")}</div>
+        ${x.more.map(m=>`<img class="wide" src="${m}" alt="${x.name}" loading="lazy">`).join("")}${x.note?`<p class="shint">${x.note}</p>`:""}`:`
+      <div class="srow${x.pack.length?(x.phone?" phonerow":" withpack"):""}">
+        ${x.phone?`<div class="phonewrap"><div class="phone"><span class="notch"></span>
+          ${!framed?`<iframe src="${x.url}" title="${x.name}" loading="lazy"></iframe>`
+            :`<div class="scroller">${x.shots.map(s=>`<img src="${s}" alt="${x.name}" loading="lazy">`).join("")}</div>`}
+        </div></div>`:`<div class="win">
+          <div class="chrome"><i></i><i></i><i></i><span>${x.url?x.url.replace("https://",""):x.name}</span></div>
+          ${x.url&&!framed?`<iframe src="${x.url}" title="${x.name}" loading="lazy"></iframe>`
+            :x.shots.length?`<div class="scroller">${x.shots.map(s=>`<img src="${s}" alt="${x.name}" loading="lazy">`).join("")}</div>`
+            :`<a class="sitecard" href="${x.url}" target="_blank" rel="noopener"><b>${x.url.replace("https://","")}</b>The live site appears here once your portfolio is online. Visit it ↗</a>`}
+        </div>`}
+        ${x.pack.length?`<div class="pack">${x.pack.map(p=>`<img src="${p}" alt="${x.name} packaging" loading="lazy">`).join("")}<span>${x.packLabel||"Packaging"}</span></div>`:""}
+      </div>
+      <p class="shint">${x.phone?"Try the app: scroll and tap inside the phone":"Scroll inside the window"}</p>
+      ${x.zine?zineHTML(x.zine):""}
+      ${x.more?`<div class="more">${x.more.map(m=>`<img src="${m}" alt="${x.name} packaging" loading="lazy">`).join("")}</div>`:""}`}
+    </section>`).join("")}</div>`;
+}
+function project(id){const p=P[id];const list=COMMS.includes(id)?COMMS:PRODUCT;
+  return `<article class="proj">
+    <div class="hero reveal${p.cutHero?" cut":""}"><img src="${p.hero}" alt="${p.name}"></div>
+    ${p.logo?`<h1 class="reveal plogo${p.logoBig?" big":""}"><img src="${p.logo}" alt="${p.name}"></h1>`:`<h1 class="reveal">${p.name}</h1>`}
+    <div class="text reveal">${p.text.map(t=>`<p>${t}</p>`).join("")}</div>
+    <div class="meta reveal${p.metaDark?" dark":""}"><p class="when">${p.when}</p>${p.team?`<p class="team">${p.team}</p>`:""}<p class="tags">${p.tags}</p></div>
+    ${p.figs.map(([s,c])=>`<figure class="reveal"><img src="${s}" alt="" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("")}
+    ${p.extra?p.extra():""}
+  </article><div class="spacer"></div>${indexHTML(list)}`}
+const HOTS=[
+  [.149,.26,"Rotary encoders","On/off, volume and play/pause, customisable like Nothing’s existing products."],
+  [.096,.38,"One SKU, both sides","The same speaker rotates to sit on either end, simplifying manufacturing."],
+  [.186,.50,"¼” TS jack","Speakers disconnect and reconnect to the charger with a tip-sleeve jack."],
+  [.372,.49,"Multi-base wireless charger","Fits up to three Nothing devices: phone, watch and earbuds."],
+  [.441,.53,"Subtle branding","Nothing’s visual language, kept quiet."],
+  [.532,.61,"Starts on its own","Piezoelectric sensors detect a device and start charging automatically, then open the DJ interface."],
+  [.798,.11,"Anodised aluminium","The signature red ring."],
+  [.819,.19,"Stainless steel mesh","Its shape comes from a maths function."],
+  [.67,.26,"Matte PC or aluminium","Top plate."],
+  [.809,.43,"4” full-range driver","Frequency response 80 Hz – 20 kHz."],
+  [.691,.65,"Anodised aluminium","Speaker housing."],
+  [.894,.85,"Aux jack","Plug in when you’re away from the dock."]
+];
+function deckExtra(){
+  return `
+  <h3 class="sub reveal">Understanding Nothing as a brand</h3>
+  <div class="text reveal">
+    <p>Nothing is a London tech company founded by Carl Pei in 2020. Its products are designed to be recognised at a glance: transparent backs that reveal the parts inside, a black, white and grey palette with a single red accent, and a dot-matrix type language that runs from hardware to software.</p>
+    <p>Its sub-brand, CMF by Nothing (Colour, Material, Finish), carries the same thinking into brighter, more affordable products with bold colour and modular parts. The shared goal: make tech feel fun again.</p>
+    <p><a class="ext" href="https://nothing.tech" target="_blank" rel="noopener">nothing.tech ↗</a></p>
+  </div>
+  <figure class="reveal dots"><img src="img/nd-dots.jpg" alt="Dot-matrix wordmark"></figure>
+  <div class="mood reveal">
+    ${["headphone","phone","orange","watch","earbuds","headphone-back","speakers-sm","speakers-pair","speakers-group"].map(n=>`<img src="img/nd-mood-${n}.jpg" alt="" loading="lazy">`).join("")}
+  </div>
+  <p class="credit">Moodboard images: Nothing and CMF by Nothing.</p>
+
+  <h3 class="sub reveal">Inside the DECK</h3>
+  <p class="hint reveal">Hover over a part.</p>
+  <div class="explode reveal" id="explode">
+    <div class="zoom"><img src="img/nd-exploded.jpg" alt="Semi-exploded view of Nothing Deck">
+    ${HOTS.map(([x,y,t,d],i)=>`<button class="hot" style="left:${x*100}%;top:${y*100}%" data-i="${i}" aria-label="${t}"><i></i><span class="tip ${x>.6?"left":""}"><b>${t}</b>${d}</span></button>`).join("")}
+  </div></div>
+
+  <figure class="reveal collage"><img class="big" src="img/nd-hero1.jpg" alt="" loading="lazy"><img src="img/nd-hero3.jpg" alt="" loading="lazy"><img src="img/nd-hero2.jpg" alt="" loading="lazy"><figcaption>The mesh pattern is generated from a maths function (m = 0.98, j = 0.07, k = 0.02). Battery life is estimated at up to 20 hours with a battery management system.</figcaption></figure>
+  <h3 class="sub reveal">UI/UX</h3>
+  <div class="text reveal"><p>When a phone starts charging, a pop-up opens a browser-based interface that works with any streaming service. Give each speaker its own song and equaliser, crossfade between them, or play both together for a little weekend DJ-ing, adapting DJ tools from the Nothing X app. Try it below.</p></div>
+  <div class="live reveal">
+    <div class="chrome"><i></i><i></i><i></i><span>nothingdeck.netlify.app</span></div>
+    ${!IN_CLAUDE
+      ? `<iframe src="https://nothingdeck.netlify.app" title="Nothing Deck interface" loading="lazy" allow="autoplay"></iframe>`
+      : `<a class="livecard" href="https://nothingdeck.netlify.app" target="_blank" rel="noopener"><span>DECK.</span>Open the live interface ↗</a>`}
+  </div>
+  <p><a class="ext" href="https://nothingdeck.netlify.app" target="_blank" rel="noopener">Open in a new tab ↗</a></p>
+`;
+}
+function sipExtra(){
+  const sec=(n,t)=>`<p class="onum reveal">${n}</p><h3 class="sub reveal" style="margin-top:8px">${t}</h3>`;
+  return `
+  <p class="oq reveal">Know before you sip.</p>
+
+  ${sec("01","The problem")}
+  <div class="ostats three reveal">
+    <div><b>5–20 min</b><span>for drugs like ketamine and MDMA to take effect after spiking.</span></div>
+    <div><b>1 in 10</b><span>women say they have been spiked.</span></div>
+    <div><b>74%</b><span>of reported victims are women, with an average age of 26.</span></div>
+  </div>
+  <p class="src reveal">Source: GOV.UK.</p>
+  <div class="text reveal"><p>Drink spiking isn’t an isolated nightlife concern. It happens fast, often before anyone notices something is wrong, and the window to act is short.</p></div>
+
+  ${sec("02","What exists today")}
+  <div class="text reveal"><p>Most discreet drink testers still need a visible interaction with the drink: nail polish you dip your finger into, stickers, drops or test coasters. Checking your drink means being seen checking it, and that’s exactly when people stop doing it.</p></div>
+  <div class="ostats reveal" style="margin-top:50px">
+    <div><b>64%</b><span>of students said drink-testing kits would make them feel “much more safe” in nightlife venues.</span></div>
+    <div><b>32%</b><span>said they would feel “somewhat safer”.</span></div>
+  </div>
+  <p class="src reveal">Source: student survey.</p>
+  <div class="text reveal"><p>The need was clear. The opportunity was a tester that doesn’t look like one: something already at home in a glass.</p></div>
+
+  ${sec("03","Designing for a dark bar, rave, club or wherever you might need a tester")}
+  <div class="sswatch reveal"><span class="a">not spiked</span><i>→</i><span class="b">spiked</span></div>
+  <div class="text reveal"><p>Results show in 3–5 minutes as a shift from beige to bright yellow. In low light the eye is most sensitive to wavelengths around 507 nm, so a move toward yellow stays readable even when pupils are dilated, eyes are dry or focus is tired.</p></div>
+  <p class="lab reveal">It detects</p>
+  <ul class="olist reveal" style="margin-top:0">
+    <li>GHB</li><li>Ketamine</li><li>Cocaine</li><li>Scopolamine</li><li>Other amine-based drugs</li>
+  </ul>
+  <p class="src reveal" style="margin-top:14px">Adapted from existing drug test strips.</p>
+
+  ${sec("04","Ideation")}
+  <figure class="reveal" style="margin-top:0"><img src="img/ss-sketch1.webp" alt="Sketches of top shapes" loading="lazy" style="border-radius:4px"></figure>
+  <figure class="reveal" style="margin-top:14px"><img src="img/ss-sketch2.webp" alt="Sketches of stick and hook forms" loading="lazy" style="border-radius:4px"></figure>
+  <div class="text reveal"><p>Tops that feel like candy, and sticks that hook onto a rim like a cocktail stirrer. The hook and the soft star became the direction.</p></div>
+  <div class="sspro reveal"><img src="img/ss-proto.webp" alt="3D-printed and cardboard prototypes" loading="lazy"><img src="img/ss-held.webp" alt="Sip Safe prototype held in hand" loading="lazy"></div>
+  <p class="cap2">3D-printed sticks and tops, cardboard mock-ups, and the first full prototype with an electrolyte top and test strip.</p>
+
+  ${sec("05","How it works")}
+  <div class="ssteps reveal">
+    <figure><img src="img/ss-hang.webp" alt="" loading="lazy"><figcaption>Hang it on the glass</figcaption></figure>
+    <figure><img src="img/ss-dip.webp" alt="" loading="lazy"><figcaption>1. Dip the test</figcaption></figure>
+    <figure><img src="img/ss-wait.webp" alt="" loading="lazy"><figcaption>2. Wait 3–5 minutes</figcaption></figure>
+  </div>
+  <figure class="reveal" style="margin-top:14px"><img src="img/ss-read.webp" alt="Reading the test strip" loading="lazy" style="border-radius:4px"><figcaption class="cap2">3. Read the test</figcaption></figure>
+  <div class="two reveal" style="margin-top:60px">
+    <div><b>Lollipop stick and test strip</b><p>The strip runs along the stick and is read at the tip.</p></div>
+    <div><b>Packaged like a tampon</b><p>Slips into any bag without a second glance.</p></div>
+  </div>
+
+  ${sec("06","Conclusion")}
+  <div class="text reveal"><p>Sip Safe makes checking your drink something nobody notices. It looks like a stirrer, tastes like a lollipop and keeps you hydrated, so testing stops being an awkward moment and becomes part of the night.</p>
+  <p>It hangs on any glass, gives a clear answer in 3–5 minutes, and reads in the dark. Next, I want to test the strips with real samples and refine the top into a mouldable, food-safe candy.</p></div>
+
+  <p class="lab reveal">The electrolyte lollipop recipe</p>
+  <ul class="olist reveal" style="margin-top:0">
+    <li><b>3 cups</b> coconut water</li>
+    <li><b>1 tablespoon</b> honey: helps with fluid absorption and mild blood sugar support</li>
+    <li><b>1/8 teaspoon</b> salt: for sodium</li>
+    <li><b>2 teaspoons</b> ginger: helps soothe hangover nausea</li>
+  </ul>`;
+}
+
+function kaafiExtra(){
+  const sec=(n,t)=>`<p class="onum reveal">${n}</p><h3 class="sub reveal" style="margin-top:8px">${t}</h3>`;
+  return `
+  <p class="oq reveal">Kaafi: the Hindi word for “enough”, and a playful nod to coffee.</p>
+
+  ${sec("01","Design process")}
+  <p class="lab reveal">Design 1: bird-inspired</p>
+  <div class="kgrid3 reveal"><img src="img/kf-d1a.webp" alt="" loading="lazy"><img src="img/kf-d1b.webp" alt="" loading="lazy"><img src="img/kf-d1c.webp" alt="" loading="lazy"></div>
+  <div class="text reveal"><p>A tall pitcher with a curved, bird-like handle and spout. The thin handle could break easily, and the knob wasn’t comfortable or ergonomic to press.</p></div>
+  <p class="lab reveal">Design 2: the to-go French press</p>
+  <figure class="reveal" style="margin-top:0"><img src="img/kf-design2.webp" alt="Design 2 development in CAD" loading="lazy"></figure>
+  <div class="text reveal"><p>The handle became a rubber sleeve, a hinged sippy-cup lip lets you drink or pour directly, and the plunger lifts out, so it’s easier to clean and prep.</p></div>
+
+  ${sec("02","Design intent")}
+  <ul class="olist reveal">
+    <li>Fits 2 cups, and all grind sizes.</li>
+    <li>No external handle: a rubber sleeve for grip and insulation.</li>
+    <li>Modular, durable and user-friendly.</li>
+    <li>Dishwasher safe and easy to clean.</li>
+  </ul>
+
+  ${sec("03","Materials")}
+  <div class="kmat reveal">
+    <img src="img/kf-front.webp" alt="Kaafi front view" loading="lazy">
+    <div>
+      <div class="kitem"><b>Stainless steel body</b><p>Rust-resistant, long-lasting and recyclable.</p></div>
+      <div class="kitem"><b>Silicone sleeve</b><p>Grip and insulation, and it comes off.</p></div>
+      <p class="kfoot">Compared with glass (fragile), ceramic (heavy), plastic (low sustainability) and copper or brass (high maintenance).</p>
+    </div>
+  </div>
+
+  ${sec("04","How it’s made")}
+  <figure class="reveal" style="margin-top:20px;text-align:center"><img src="img/kf-ex2.webp" alt="Kaafi exploded view" loading="lazy" style="width:min(520px,70%);display:inline-block"></figure>
+  <div class="two reveal" style="margin-top:50px">
+    <div><b>Body and lid</b><p>3-part hydroforming</p></div>
+    <div><b>Rubber sleeve</b><p>Injection moulding</p></div>
+  </div>
+  <p class="lab reveal">Internal plunger system</p>
+  <div class="pair2 reveal kpair" style="margin-top:0"><img src="img/kf-plunger1.webp" alt="" loading="lazy"><img src="img/kf-plunger2.webp" alt="" loading="lazy"></div>
+  <ul class="olist reveal" style="margin-top:20px">
+    <li><b>Rod:</b> CNC machining and threading</li>
+    <li><b>Filter mesh:</b> stamping and edge crimping</li>
+    <li><b>Support disc:</b> hole punching</li>
+    <li><b>Spring coil:</b> wire forming and heat setting</li>
+    <li><b>Top knob:</b> CNC machining and press fit</li>
+  </ul>
+
+  ${sec("05","Technical drawing")}
+  <figure class="reveal" style="margin-top:0"><img src="img/kf-drawing.webp" alt="Technical drawing of Kaafi" loading="lazy" style="border-radius:4px"></figure>
+
+  ${sec("06","Lifecycle and sustainability")}
+  <div class="kmat reveal" style="grid-template-columns:1.3fr 1fr">
+    <div class="text" style="margin-top:0">
+      <p>Designed with longevity and circularity in mind.</p>
+      <p>The body and plunger are stainless steel: durable, food safe and fully recyclable. The removable rubber sleeve adds comfort without getting in the way of taking it apart.</p>
+      <p>Compact and lightweight, Kaafi keeps shipping impact low and is built for everyday use, so it doesn’t need replacing. At end of life, the materials separate easily, so sorting and recycling are straightforward.</p>
+    </div>
+    <div><img src="img/kf-eco.webp" alt="Eco-cost comparison of NBR rubber and stainless steel 304" loading="lazy" style="border-radius:4px"><p class="cap2" style="font-size:13px">Eco-cost and carbon footprint per kg: NBR rubber vs stainless steel 304.</p></div>
+  </div>
+
+  <div class="pair2 reveal kpair" style="margin-top:130px"><img src="img/kf-small1.webp" alt="" loading="lazy"><img src="img/kf-small2.webp" alt="" loading="lazy"></div>`;
+}
+
+function eggsExtra(){
+  const sec=(n,t,all)=>{const i=t.indexOf(":");const h=all?`<b>${t}</b>`:i>0?`<b>${t.slice(0,i+1)}</b>${t.slice(i+1)}`:t;return `<p class="onum reveal">${n}</p><h3 class="sub reveal" style="margin-top:8px">${h}</h3>`};
+  return `
+  <p class="oq reveal">How can waste become wonder?</p>
+
+  ${sec("01","Kids’ toys today")}
+  <div class="ostats reveal">
+    <div><b>90%</b><span>of children’s toys are still made of plastic.</span></div>
+    <div><b>80%</b><span>of toys end up in landfill, incinerators or the ocean.</span></div>
+  </div>
+  <p class="src reveal">Sources: World Economic Forum, 2024; Yale Environment Review.</p>
+  <div class="text reveal">
+    <p>Kids’ creativity still runs on plastic toys and synthetic clays. Comparable STEM kits sell for $60–120 and plastic toys for $20–35, and almost all of them rely on plastic and synthetic materials. None focus on biomaterials or a compostable ending.</p>
+    <p>Meanwhile, food waste like eggshells quietly piles up in landfill.</p>
+  </div>
+
+  ${sec("02","Why eggshells")}
+  <div class="ostats reveal">
+    <div><b>150,000</b><span>tons of eggshell waste a year from the US food industry alone.</span></div>
+    <div><b>95%</b><span>calcium carbonate, the same base as seashells and chalk.</span></div>
+  </div>
+  <p class="src reveal">Sources: Wikipedia, “Eggshell membrane separation process”; WATTAgNet.</p>
+  <div class="text reveal"><p>Eggshells are used every day and then ignored. They’re natural, abundant and safe, and a material made from them can go back to the earth when play is over.</p></div>
+  <p class="lab reveal">Collecting and processing</p>
+  <figure class="reveal" style="margin-top:0"><img src="img/eg-process.jpg" alt="" loading="lazy"></figure>
+  <p class="cap2">Convincing cafés and bakeries to save their shells, then washing, drying, crushing and grinding them. What’s the right grind size?</p>
+  <p class="lab reveal">Material experiments</p>
+  <div class="floaty reveal"><img src="img/eg-mix1.webp" alt="" loading="lazy"><img src="img/eg-mix3.webp" alt="" loading="lazy"><img src="img/eg-mix2.webp" alt="" loading="lazy"><img src="img/eg-baked.webp" alt="" loading="lazy"></div>
+  <div class="text reveal"><p>We tested a range of biomaterials, fine versus coarse grinds, and different binders: flour, starch and gum. Ratios, recipes and, above all, simplicity, so a 7-year-old could make it at the kitchen table.</p></div>
+  <div class="two reveal">
+    <div><b>Limits</b><p>Too much water → cracking.<br>Too little binder → crumbly.</p></div>
+    <div><b>Opportunity</b><p>Kneads like dough. Unmolds cleanly. Bakes light but strong.</p></div>
+  </div>
+  <div class="floaty three reveal"><img src="img/eg-mushroom.webp" alt="" loading="lazy"><img src="img/eg-cutters.webp" alt="" loading="lazy"><img src="img/eg-car.webp" alt="" loading="lazy"></div>
+  <div class="text reveal"><p>Cookie cutters worked great. We leaned into chunky, iconic forms instead of intricate ones, and designed pieces with short, meaningful lifespans.</p></div>
+  <p class="lab reveal">The molds</p>
+  <figure class="reveal" style="margin-top:0"><img src="img/eg-p-molds.webp" alt="3D-printed molds: houses, a car, trees, a star and a heart" loading="lazy"></figure>
+  <div class="pair2 reveal"><img src="img/eg-p-molds-angle.webp" alt="" loading="lazy"><img src="img/eg-p-car.webp" alt="" loading="lazy"></div>
+  <p class="cap2">3D-printed tree, house and car molds, and a finished eggshell car fresh out of the oven.</p>
+
+  ${sec("03","Introducing Eggsplorers",1)}
+  <figure class="reveal" style="margin-top:40px"><img src="img/eg-p-closed.webp" alt="The Eggsplorers plywood box" loading="lazy"></figure>
+  <div class="text reveal"><p>A plywood box that doubles as long-term storage, filled with everything needed to make, mould and play.</p></div>
+  <figure class="reveal" style="margin-top:40px"><img src="img/eg-p-open-angle.webp" alt="Inside the Eggsplorers box" loading="lazy"></figure>
+  <div class="pair2 reveal"><img src="img/eg-p-side-chick.webp" alt="" loading="lazy"><img src="img/eg-p-side-info.webp" alt="" loading="lazy"></div>
+  <p class="cap2">Eggie, the mascot, tells the story on every side of the box, alongside the safety note and a QR code for parents.</p>
+  <p class="lab reveal">In the kit</p>
+  <figure class="reveal" style="margin-top:0"><img src="img/eg-p-pouches.webp" alt="Ingredient pouches" loading="lazy"></figure>
+  <div class="pair2 reveal"><img src="img/eg-p-cover.webp" alt="" loading="lazy"><img src="img/eg-p-booklet.webp" alt="" loading="lazy"></div>
+  <p class="text reveal">Eggshell powder, binder and natural colours (cocoa, turmeric, matcha, beetroot, spirulina), each with a fun fact. Molds, a village board, the spinner, a kid-facing instruction booklet and a QR code to a parent-facing website.</p>
+  <p class="lab reveal">The village</p>
+  <figure class="reveal" style="margin-top:0"><img src="img/eg-village.webp" alt="Baked eggshell trees and houses on the cork village board" loading="lazy"></figure>
+  <p class="cap2">Baked, coloured with natural powders and set out on the cork village board.</p>
+  <p class="lab reveal">End of life</p>
+  <div class="eol reveal">
+    <div><b>Compost it</b><p>Crumble finished pieces into compost or garden soil. The calcium-rich shells feed the plants.</p></div>
+    <div><b>Remake it</b><p>Crush and soak old pieces to knead a fresh batch of dough and build something new.</p></div>
+    <div><b>Return it</b><p>Every ingredient is natural, so nothing ends up in a drawer or a landfill.</p></div>
+  </div>
+  <p class="lab reveal">Beyond this project</p>
+  <ul class="olist reveal">
+    <li><b>For Eggsplorers:</b> egg-yolk-based paint, plus space and jewellery kits.</li>
+    <li><b>For eggshell calcium carbonate:</b> terrazzo panels, backsplashes, eggshell pulp packaging and bio-laminate.</li>
+  </ul>
+  <a class="next2 reveal" href="#visual" data-go="visual" data-to="site-eggsplor">See the website and guidebook zine →</a>`;
+}
+
+function ownExtra(){
+  const sec=(n,t,all)=>{const i=t.indexOf(":");const h=all?`<b>${t}</b>`:i>0?`<b>${t.slice(0,i+1)}</b>${t.slice(i+1)}`:t;return `<p class="onum reveal">${n}</p><h3 class="sub reveal" style="margin-top:8px">${h}</h3>`};
+  return `
+  <p class="oq reveal">How do you know your period has started, if you can’t see it?</p>
+
+  ${sec("01","Who it’s for")}
+  <div class="ostats reveal">
+    <div><b>3.92M</b><span>women in the US have vision loss that glasses can’t fix.</span></div>
+    <div><b>2025</b><span>A study found visually impaired girls couldn’t tell when their period started, or how heavy it was.</span></div>
+  </div>
+  <p class="src reveal">Sources: CDC Vision and Eye Health Surveillance System, 2024 estimates; [2025 study].</p>
+
+  ${sec("02","Early directions")}
+  <p class="lab reveal">Focus Group Findings</p>
+  <div class="text reveal"><p>We ran a focus group with 10 visually impaired women. Most relied on family to check for them, and many changed pads every hour just to avoid being caught by surprise.</p></div>
+  <blockquote class="reveal">“I often couldn’t tell whether my period had begun or how heavy my flow was, so I didn’t know when to change or changed every hour. At times I showed my underwear to family for confirmation.”<span>Focus group participant</span></blockquote>
+  <div class="quotes reveal">
+    <p>“I go by the clock.”</p><p>“When it feels uncomfortable, then I change.”</p>
+    <p>“My cycle is irregular, so I never know.”</p><p>“The apps are hard to navigate.”</p>
+    <p>“I want to know in the middle of a meeting.”</p>
+  </div>
+  <p class="lab reveal">What the OB-GYN told us</p>
+  <ol class="olist reveal">
+    <li><b>Millilitres mean little to doctors.</b> Heavy bleeding is judged by one pad soaked per hour, two hours in a row.</li>
+    <li><b>pH alone isn’t specific.</b> Yeast, BV, semen and discharge all shift it.</li>
+    <li><b>Focus on touch.</b> Like the wetness strip on a diaper, but raised instead of coloured.</li>
+    <li><b>Count pads, not blood.</b> How many she changes says more than how much she loses.</li>
+  </ol>
+  <p class="lab reveal">How that changed our direction</p>
+  <div class="ba reveal">
+    <div><span>Before</span><p>Measure blood loss in millilitres, using pH as the trigger.</p></div>
+    <div class="arrow">→</div>
+    <div><span>After</span><p>Signal when it starts and when to change, by touch. Measure through time and fullness, not volume.</p></div>
+  </div>
+  <div class="collage reveal">
+    <img class="tall" src="img/own-ideation.jpg" alt="" loading="lazy">
+    <img src="img/own-sketch-pad.jpg" alt="" loading="lazy">
+    <img src="img/own-sketch-dots.jpg" alt="" loading="lazy">
+    <img src="img/own-proto-thread.jpg" alt="" loading="lazy">
+    <img src="img/own-glue.jpg" alt="" loading="lazy">
+    <img src="img/own-proto-dots.jpg" alt="" loading="lazy">
+  </div>
+  <p class="cap2">Ideation wall, early sketches and first prototypes: mapping volume, routing threads to the wings, and testing raised dots on real pads.</p>
+
+  ${sec("03","A menstrual system",1)}
+  <p class="statement reveal">A tactile liner, pad and app for visually impaired women, for independent, hygienic period care.</p>
+
+  ${sec("04","Two products, one idea")}
+  <div class="two reveal">
+    <div><b>Liner</b><span>“Has my period started?”</span><p>A seaweed-gel gate that only blood can open.</p></div>
+    <div><b>Pad</b><span>“Is it time to change?”</span><p>A thread that carries blood to dots that rise as the pad fills.</p></div>
+  </div>
+  <p class="text reveal">Every mechanism is built from three parts: a <b>gate</b> that decides what gets through, a <b>channel</b> that sets the timing, and an <b>amplifier</b> that turns fluid into something she can feel.</p>
+
+  ${sec("05 a)","The liner: only blood opens the gate")}
+  <p class="hint reveal">Drop each fluid and watch the cross-section.</p>
+  <iframe class="owork reveal" data-id="liner" src="own-works.html#liner" title="Liner mechanism" loading="lazy" scrolling="no"></iframe>
+  <div class="text reveal"><p>Everyday discharge is acidic, so the calcium alginate gate stays locked. Blood is neutral and salty: the sodium swaps out the calcium, the gel softens, and fluid reaches the crystals. They swell outward, away from her body, into a raised mark she feels through her underwear.</p></div>
+
+  ${sec("05 b)","The pad: measuring fullness")}
+  <iframe class="owork reveal" data-id="pad" src="own-works.html#pad" title="Pad mechanism" loading="lazy" scrolling="no"></iframe>
+  <div class="text reveal"><p>A material can’t count hours, so the pad measures fullness instead. A cotton thread runs down the core and branches into both wings. It only starts carrying blood once the core is soaked, like a slow fuse, then passes under seven sealed dots per wing that rise one by one. On a heavy day they rise sooner, exactly when she needs to change.</p></div>
+
+  ${sec("06","Experiments: the gate")}
+  <figure class="reveal"><img src="img/own-setup.jpg" alt="" loading="lazy"></figure>
+  <div class="grid3 reveal"><img src="img/own-pour.jpg" alt="" loading="lazy"><img src="img/own-gel-cup.jpg" alt="" loading="lazy"><img src="img/own-ph.jpg" alt="" loading="lazy"></div>
+  <div class="text reveal">
+    <p>We cast sodium alginate films and set them in a calcium chloride bath. The first recipes either dissolved or set so tight that nothing passed through. Too thick, and blood couldn’t open the gate at all.</p>
+    <p><b>What worked:</b> 2 g sodium alginate, 100 ml distilled water and 1 g glycerine, set for 5 minutes in calcium chloride. The glycerine kept the film flexible; the short bath kept it thin enough to open for blood only.</p>
+  </div>
+  <div class="pair2 reveal"><img src="img/own-gel-wet.jpg" alt="" loading="lazy"><img src="img/own-gel-dried.jpg" alt="" loading="lazy"></div>
+  <figure class="reveal"><img src="img/own-gate-dried-labels.jpg" alt="" loading="lazy"><figcaption>Dried films. Without glycerine they curled and cracked; with it they stayed clear and flat.</figcaption></figure>
+
+  ${sec("07","Experiments: channel and amplifier")}
+  <figure class="reveal"><img src="img/own-liner-poc.jpg" alt="" loading="lazy"><figcaption>Proof of concept: confined SAP from 0.05 to 0.02 g, a wick channel and an alginate gate, before and after 5 ml of blood simulant. We recorded time, distance, swelling and the ratio of blood to swelling.</figcaption></figure>
+  <div class="pairnat reveal"><img src="img/own-amp-board2.jpg" alt="" loading="lazy"><img src="img/own-amp-result.jpg" alt="" loading="lazy"></div>
+  <div class="text reveal"><p>A second board compared confined and loose SAP. Confined SAP rose into a firm, countable dot; loose SAP just spread. <b>0.05 g of SAP through a 4 mm channel</b> transferred blood after the pad reached saturation, or within 4 hours.</p></div>
+
+  ${sec("08","Why dots")}
+  <div class="pair2 reveal"><img src="img/own-braille.jpg" alt="Reading braille" loading="lazy"><img src="img/own-paving.jpg" alt="Tactile paving" loading="lazy"></div>
+  <div class="text reveal"><p>We tested lines, ridges and textured patches, but users were already fluent in dots, from braille to tactile paving. The expert advice was to make dots countable rather than tall: braille dots stand only about 0.5–0.6 mm high.</p></div>
+
+  ${sec("09","The system")}
+  <div class="sys reveal">
+    <div><span>Liner</span><p>Has it started?</p></div><i>→</i>
+    <div><span>Pad</span><p>Time to change?</p></div><i>→</i>
+    <div><span>App</span><p>Tracking, by voice</p></div>
+  </div>
+  <p class="text reveal">Existing products track periods on a screen or not at all; none tell her by touch. Own. fills that gap. <a class="ext" href="#visual" data-go="visual" data-to="site-own">See the packaging and app →</a></p>
+
+  ${sec("10","Results")}
+  <div class="ostats three reveal">
+    <div><b>~5 min</b><span>for the gate to open for blood, and stay shut for discharge and water.</span></div>
+    <div><b>&lt; 5 min</b><span>for liner dots to rise after blood.</span></div>
+    <div><b>≤ 4 h</b><span>for the pad thread to signal at saturation.</span></div>
+  </div>
+  <p class="note2 reveal">Tested with blood simulant, not real menstrual fluid.</p>
+
+  ${sec("11","What’s next")}
+  <ul class="olist reveal">
+    <li><b>Fully biodegradable:</b> a CMC or starch amplifier and a cellulose backsheet.</li>
+    <li><b>An indicator sticker</b> that can be added to standard pads.</li>
+    <li><b>Real menstrual fluid testing</b> with a materials lab.</li>
+    <li><b>More users:</b> neurodivergent people and people with spinal cord injuries.</li>
+  </ul>`;
+}
+function about(){const A=ABOUT;
+  return `<div class="about-intro">${A.intro.map(t=>`<p>${t}</p>`).join("")}
+      <p class="links"><a href="mailto:mahibhartia@gmail.com">Email</a> / <a href="https://www.linkedin.com/in/mahibhartia" target="_blank" rel="noopener">Linkedin</a> / <a href="https://www.instagram.com/bhartiamahi" target="_blank" rel="noopener">Instagram</a></p></div>
+    <div class="gap"></div>
+    <section class="sec reveal"><h2>Experience</h2><div class="rows">${A.experience.map(([y,r,l,d])=>`<div class="row"><span class="yr">${y}</span><div class="what"><b>${r}</b><span>${l}</span>${d?`<p>${d}</p>`:""}</div></div>`).join("")}</div></section>
+    <section class="sec compact reveal"><h2>Education</h2><div class="rows">${A.education.map(([y,a,b,c])=>`<div class="row"><span class="yr">${y}</span><div class="what">${a} <b>${b}</b>${c}</div></div>`).join("")}</div></section>
+    <section class="sec compact reveal"><h2>Digital Tools</h2><div class="rows">${A.tools.map(([k,v])=>`<div class="row"><span class="yr">${k}</span><div class="what">${v}</div></div>`).join("")}</div></section>
+    <section class="sec compact reveal"><h2>Design Practice</h2><div class="rows"><div class="row"><span class="yr"></span><div class="what">${A.practice.join("<br>")}</div></div></div></section>
+    <section class="sec reveal"><h2>Publication<br>&amp; Recognition</h2><div class="rows">${A.published.map(([y,t,d])=>`<div class="row"><span class="yr">${y}</span><div class="what">${t}<span class="muted">${d}</span></div></div>`).join("")}${A.recognition.map(([t])=>`<div class="row"><span class="yr"></span><div class="what">${t}</div></div>`).join("")}</div></section>
+    <div style="height:14vh"></div>`}
+function resume(){return `<div class="resume reveal"><img src="img/resume-1.jpg" alt="Mahi Bhartia resume"></div>`}
+function footer(){return `<footer><span>© 2026 Mahi Bhartia</span><span><a href="mailto:mahibhartia@gmail.com">Email</a> / <a href="https://www.linkedin.com/in/mahibhartia" target="_blank" rel="noopener">Linkedin</a> / <a href="https://www.instagram.com/bhartiamahi" target="_blank" rel="noopener">Instagram</a></span></footer>`}
+
+function render(route){
+  let html;
+  if(route==="")html=home();else if(route==="visual"||route==="communication")html=comms();else if(route==="about")html=about();
+  else if(route==="resume")html=resume();else if(P[route])html=project(route);else html=home();
+  const el=document.createElement("div");el.className="page";el.innerHTML=html+footer();
+  const bg=P[route]&&P[route].bg;if(bg){el.dataset.bg=bg;const a=el.querySelector(".proj");if(a){const w=document.createElement("div");w.className="projbg";w.style.background=bg;a.parentNode.insertBefore(w,a);w.appendChild(a);const sp=document.createElement("div");sp.style.height="20vh";w.appendChild(sp);el.style.background=`linear-gradient(${bg},${bg}) top/100% 62px no-repeat,#fff`}}
+  return el;
+}
+
+addEventListener("message",e=>{const d=e.data;if(!d||!d.ownH)return;document.querySelectorAll(`iframe.owork[data-id="${d.id}"]`).forEach(f=>f.style.height=(d.ownH+10)+"px")});
+/* exploded view: tap a dot to pin its label (touch) */
+document.addEventListener("click",e=>{const h=e.target.closest(".hot");if(!h)return;e.preventDefault();
+  h.closest(".explode").querySelectorAll(".hot.on").forEach(o=>o!==h&&o.classList.remove("on"));h.classList.toggle("on")},true);
+
+/* ================= routing + page transition ================= */
+const stage=document.getElementById("stage"),bar=document.getElementById("bar");
+let pendingTo=null,current=null,busy=false,route=null;
+
+function setTone(el){const bg=(el&&el.dataset.bg)||"";const w=el&&el.querySelector(".projbg");const past=w&&w.getBoundingClientRect().bottom<62;document.querySelector("header").style.background=(bg&&!past)?bg:"";document.body.style.background=""}
+addEventListener("scroll",()=>{if(current&&!busy)setTone(current)},{passive:true});
+function setNav(r){const sec=r==="about"||r==="resume"?r:(r==="visual"||COMMS.includes(r))?"visual":"";
+  document.querySelectorAll("header nav a").forEach(a=>a.classList.toggle("on",a.dataset.go===sec))}
+function observe(el){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
+
+function runBar(){return new Promise(res=>{
+  bar.style.transition="none";bar.style.opacity="1";bar.style.transform="translateX(-100%)";void bar.offsetWidth;
+  bar.style.transition="transform .35s linear";bar.style.transform="translateX(-8%)";setTimeout(res,350)})}
+function endBar(){bar.style.transition="transform .2s linear, opacity .3s ease .2s";bar.style.transform="translateX(0)";bar.style.opacity="0"}
+
+async function go(r,push=true){
+  if(busy||r===route)return;busy=true;
+  if(push)history.pushState({r},"",r?"#"+r:location.pathname+location.search);
+  const next=render(r);
+  if(!current){stage.appendChild(next);current=next;route=r;setNav(r);setTone(next);layoutIndex(next);observe(next);busy=false;return}
+  await runBar();
+  const y=scrollY,old=current;
+  old.classList.add("moving");old.style.top=(-y)+"px";old.style.transform="translateY(0)";
+  next.classList.add("moving");next.style.top="0px";next.style.transform="translateY(100vh)";
+  stage.appendChild(next);layoutIndex(next);void next.offsetWidth;
+  endBar();
+  old.style.transform="translateY(-100vh)";next.style.transform="translateY(0)";
+  setNav(r);
+  document.querySelector("header").style.transition="background .8s ease";setTone(next);
+  setTimeout(()=>{old.remove();next.classList.remove("moving");next.style.top="";next.style.transform="";
+    scrollTo(0,0);current=next;route=r;observe(next);busy=false;if(pendingTo){const t=document.getElementById(pendingTo);pendingTo=null;if(t){t.classList.add("in");setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),60)}}},1000);
+}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-go]");if(!a)return;
+  e.preventDefault();pendingTo=a.dataset.to||null;go(a.dataset.go);
+});
+addEventListener("popstate",()=>go(location.hash.slice(1),false));
+addEventListener("resize",()=>current&&layoutIndex(current));
+
+const topBtn=document.getElementById("top");
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>500),{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+go(location.hash.slice(1),false);
+</script>
+</body>
+</html>

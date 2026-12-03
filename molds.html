@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eggsplorers molds</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:Montserrat,system-ui,sans-serif;color:#292a2c}
+.wrap{position:relative;height:100%;min-height:420px}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.bar{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.bar button{font:inherit;font-size:13px;padding:8px 16px;border-radius:99px;border:1px solid #292a2c;background:rgba(255,255,255,.7);color:#292a2c;cursor:pointer}
+.bar button.on{background:#292a2c;color:#fff}
+.hint{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:12px;color:#999}
+.msg{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#999}
+</style></head><body>
+<div class="wrap">
+  <canvas id="c"></canvas>
+  <div class="hint">Drag to rotate</div>
+  <div class="msg" id="msg">Loading model…</div>
+  <div class="bar"><button data-f="img/mold-tree-egg.json" class="on">Tree &amp; egg</button><button data-f="img/mold-house-car.json">House &amp; car</button></div>
+</div>
+<script>
+const cv=document.getElementById("c"),msg=document.getElementById("msg");
+const gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false});
+if(!gl){msg.textContent="3D view isn’t supported in this browser."}
+const VS=`attribute vec3 p;attribute vec3 n;uniform mat4 m,pr;varying vec3 vn;varying vec3 vp;
+void main(){vec4 w=m*vec4(p,1.);vp=w.xyz;vn=mat3(m)*n;gl_Position=pr*w;}`;
+const FS=`precision mediump float;varying vec3 vn;varying vec3 vp;
+void main(){vec3 N=normalize(vn);if(!gl_FrontFacing)N=-N;
+vec3 L1=normalize(vec3(.5,.8,.6)),L2=normalize(vec3(-.6,.2,-.4));
+float d=max(dot(N,L1),0.)*.75+max(dot(N,L2),0.)*.25;
+vec3 V=normalize(-vp);float s=pow(max(dot(reflect(-L1,N),V),0.),24.)*.12;
+vec3 base=vec3(.93,.92,.89);gl_FragColor=vec4(base*(.38+d*.7)+s,1.);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);gl.useProgram(pg);
+const aP=gl.getAttribLocation(pg,"p"),aN=gl.getAttribLocation(pg,"n"),uM=gl.getUniformLocation(pg,"m"),uP=gl.getUniformLocation(pg,"pr");
+const bP=gl.createBuffer(),bN=gl.createBuffer();let count=0,rx=-0.9,ry=0.5,auto=true,last=0;
+gl.enable(gl.DEPTH_TEST);
+function parse(j){const bin=atob(j.q),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const q=new Int16Array(u.buffer),n=j.n,P=new Float32Array(n*9),N=new Float32Array(n*9),k=j.span/32767;
+  let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(let i=0;i<q.length;i++){const c=i%3;P[i]=q[i]*k+j.min[c];if(P[i]<mn[c])mn[c]=P[i];if(P[i]>mx[c])mx[c]=P[i]}
+  for(let t=0;t<n;t++){const o=t*9;const e1=[P[o+3]-P[o],P[o+4]-P[o+1],P[o+5]-P[o+2]],e2=[P[o+6]-P[o],P[o+7]-P[o+1],P[o+8]-P[o+2]];
+    let nx=e1[1]*e2[2]-e1[2]*e2[1],ny=e1[2]*e2[0]-e1[0]*e2[2],nz=e1[0]*e2[1]-e1[1]*e2[0];const l=Math.hypot(nx,ny,nz)||1;
+    for(let v=0;v<3;v++){N[o+v*3]=nx/l;N[o+v*3+1]=ny/l;N[o+v*3+2]=nz/l}}
+  if(mx[1]-mn[1]>mx[0]-mn[0]&&mx[1]-mn[1]>mx[2]-mn[2]){for(let i=0;i<P.length;i+=3){const t=P[i];P[i]=P[i+1];P[i+1]=-t;const u=N[i];N[i]=N[i+1];N[i+1]=-u}const a0=mn[0],a1=mx[0];mn[0]=mn[1];mx[0]=mx[1];mn[1]=-a1;mx[1]=-a0}
+  const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],s=2/Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]);
+  for(let i=0;i<P.length;i+=3){P[i]=(P[i]-c[0])*s;P[i+1]=(P[i+1]-c[1])*s;P[i+2]=(P[i+2]-c[2])*s}
+  return {P,N,n}}
+async function load(f){rx=-0.55;ry=0.35;msg.style.display="grid";msg.textContent="Loading model…";
+  try{const r=await fetch(f);const g=parse(await r.json());
+    gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.bufferData(gl.ARRAY_BUFFER,g.P,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bN);gl.bufferData(gl.ARRAY_BUFFER,g.N,gl.STATIC_DRAW);count=g.n*3;msg.style.display="none"}
+  catch(e){msg.textContent="Couldn’t load the model."}}
+function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+function rotX(t){const c=Math.cos(t),s=Math.sin(t);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])}
+function rotY(t){const c=Math.cos(t),s=Math.sin(t);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])}
+function persp(a){const f=1/Math.tan(.42),nr=.1,fr=20;return new Float32Array([f/a,0,0,0,0,f,0,0,0,0,(fr+nr)/(nr-fr),-1,0,0,2*fr*nr/(nr-fr),0])}
+function frame(t){const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr}
+  if(auto&&last)ry+=(t-last)*0.00025;last=t;
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if(count){const tr=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,-3.6,1]);
+    const m=mul(tr,mul(rotX(rx),rotY(ry)));gl.uniformMatrix4fv(uM,false,m);gl.uniformMatrix4fv(uP,false,persp(w/h));
+    gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bN);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.TRIANGLES,0,count)}
+  requestAnimationFrame(frame)}
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,rx,ry];auto=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;ry=drag[3]+(e.clientX-drag[0])*0.01;rx=Math.max(-1.6,Math.min(1.6,drag[2]+(e.clientY-drag[1])*0.01))});
+cv.addEventListener("pointerup",()=>{drag=null;setTimeout(()=>auto=true,2500)});
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));load(b.dataset.f)});
+if(gl){load("img/mold-tree-egg.json");requestAnimationFrame(frame)}
+</script></body></html>
