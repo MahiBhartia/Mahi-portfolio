@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mahi Bhartia — Portfolio</title>
+<title>Mahi Bhartia</title>
+<meta name="description" content="Mahi Bhartia, product designer from Assam, India, based in New York. Industrial and visual design portfolio.">
+<meta property="og:title" content="Mahi Bhartia">
+<meta property="og:description" content="Product designer from Assam, India, based in New York.">
+<meta property="og:image" content="https://mahibhartia.com/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +49,7 @@
   /* homepage index */
   .intro{text-align:center;font-size:18px;line-height:1.55;padding:52px 20px 0;max-width:820px;margin:0 auto}
   .intro a{color:var(--accent)}
-  .bigintro{font-weight:400;font-size:clamp(30px,4.3vw,66px);line-height:1.22;letter-spacing:-.025em;width:80%;max-width:1240px;margin:0 auto;padding:70px 0 0}
+  .bigintro{font-weight:400;font-size:clamp(24px,2.75vw,42px);line-height:1.32;letter-spacing:-.02em;width:60%;max-width:980px;margin:0 auto;padding:70px 0 0}
   .bigintro mark{background:#fdf78e;color:inherit;padding:0 .22em;border-radius:1em}
   .chip{display:inline-block;width:1.55em;height:.95em;vertical-align:-.08em;border:1.5px solid #111;border-radius:.16em;overflow:hidden;margin:0 .06em;transition:transform .3s}
   .chip img{width:100%;height:100%;object-fit:cover;display:block}
@@ -173,7 +180,7 @@
   .pack{display:flex;flex-direction:column;gap:12px;height:min(72vh,680px)}
   .pack img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:6px}
   .pack span{color:var(--grey);font-size:13px}
-  .shint{color:var(--grey);font-size:13px;margin-top:10px}
+  .shint{color:#3a3a3a;font-size:14px;margin-top:12px}
   .sbody{max-width:700px;line-height:1.5;margin:-6px 0 30px}
   .pair{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
   .pair img{width:100%;border-radius:6px;border:1px solid var(--line)}
@@ -183,9 +190,9 @@
   .sitecard:hover b{color:var(--accent)}
   /* phone frame */
   .srow.phonerow{grid-template-columns:auto 1fr;align-items:stretch}
-  .phonewrap{display:flex;justify-content:center}
-  .phone{position:relative;width:min(340px,80vw);aspect-ratio:9/19.3;border:11px solid #111;border-radius:48px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.12)}
-  .phone .notch{position:absolute;top:8px;left:50%;width:88px;height:24px;margin-left:-44px;border-radius:14px;background:#111;z-index:2}
+  .phonewrap{display:flex;justify-content:center;align-items:flex-start}
+  .phone{position:relative;flex:none;box-sizing:border-box;width:min(410px,84vw);height:auto;aspect-ratio:77.6/163;border:10px solid #111;border-radius:60px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+  .phone .notch{position:absolute;top:10px;left:50%;width:104px;height:30px;margin-left:-52px;border-radius:20px;background:#111;z-index:2}
   .phone iframe{width:100%;height:100%;border:0;display:block}
   .phone .scroller{height:100%;overflow-y:auto}
   .phone .scroller img{width:100%}
@@ -211,7 +218,7 @@
   .more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
   .more img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
   .proj h3.sub{font-weight:400;font-size:25px;margin:140px 0 26px}
-  .proj .hint{color:var(--grey);margin:-10px 0 22px}
+  .proj .hint{color:#3a3a3a;margin:-10px 0 22px}
   .proj figure.dots{margin-top:60px}
   .collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .collage img.big{grid-column:1 / -1}
@@ -269,12 +276,28 @@
   .sec.compact .row .what{border:0;padding-bottom:0;margin-bottom:14px}
   .sec.compact .what b{display:inline}
 
+  /* socials + resume panel */
+  .socials{display:inline-flex;gap:16px;align-items:center}
+  .socials a{position:relative;display:inline-flex;color:#111;transition:transform .2s}
+  .socials svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .socials a:hover{transform:translateY(-2px)}
+  .socials a::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:#fdf78e;color:#111;font-size:12px;padding:2px 9px;border-radius:1em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+  .socials a:hover::after{opacity:1}
+  .about-intro .links .socials a{color:#111}
+  .cvback{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .4s;z-index:60}
+  .cvpanel{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:#fff;z-index:61;transform:translateX(100%);transition:transform .7s cubic-bezier(.87,0,.13,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.08)}
+  .cvopen .cvback{opacity:1;pointer-events:auto}.cvopen .cvpanel{transform:none}
+  .cvbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#fff;border-bottom:1px solid var(--line);font-size:15px}
+  .cvdl{background:#fdf78e;color:#111;font-weight:600;padding:8px 16px;border-radius:2em}
+  .cvdl:hover{background:#f7ee5c}
+  .cvclose{border:0;background:none;font-size:18px;cursor:pointer;color:#111}
+  .cvpanel img{width:100%;display:block;padding:22px}
   /* resume page */
   .resume{margin-left:var(--col-l);width:var(--col-w);padding:78px 0 120px}
   .resume img{width:100%;border:1px solid var(--line)}
 
   footer{display:flex;justify-content:space-between;padding:60px 1.1vw 26px;font-size:14px;color:var(--grey)}
-  footer a:hover{color:var(--accent)}
+  footer a:hover{color:var(--accent)}footer{align-items:center;padding-right:90px}
 
   /* back to top */
   #top{position:fixed;right:26px;bottom:24px;z-index:25;width:34px;height:20px;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -326,9 +349,13 @@
     <a href="#" data-go="" data-label="Industrial Design"><span class="long">Industrial Design</span><span class="short">Industrial</span></a>
     <a href="#visual" data-go="visual" data-label="Visual Design"><span class="long">Visual Design</span><span class="short">Visual</span></a>
     <a href="#about" data-go="about" data-label="About">About</a>
-    <a href="#resume" data-go="resume" data-label="Resume">Resume</a>
   </nav>
 </header>
+<div class="cvback"></div>
+<aside class="cvpanel" aria-label="Resume">
+  <div class="cvbar"><a class="cvdl" href="Mahi_Bhartia_Resume.pdf" download>Download resume ↓</a><button class="cvclose" aria-label="Close">✕</button></div>
+  <img decoding="async" src="img/resume-1.webp" alt="Mahi Bhartia resume" loading="lazy">
+</aside>
 <div id="stage"></div>
 <button id="top" aria-label="Back to top"><svg viewBox="0 0 34 20" fill="none" stroke="#292a2c" stroke-width="1.4"><path d="M1 19 L17 3 L33 19"/></svg></button>
 
@@ -340,16 +367,16 @@ const PRODUCT = ["own","deck","eggs","sip","kaafi"];
 const COMMS   = ["own-id","own-app","eggs-web","deck-ui"];
 
 const P = {
-  own:{name:"Own.",bg:"#f3f1ec",still:"img/own-home.jpg",photo:true,hov:"img/own-home-hov.jpg",hero:"img/own-hero.jpg",logo:"img/own-logo.png",
-    team:"Team: Kimaaya Khanduja",when:"6 weeks · Patent in process",tags:"Research / Material Science / Prototyping / CAD / UI/UX",
+  own:{name:"Own.",bg:"#f3f1ec",still:"img/own-home.webp",photo:true,hov:"img/own-home-hov.webp",hero:"img/own-hero.webp",logo:"img/own-logo.png",
+    team:"Team: Mahi Bhartia, Kimaaya Khanduja",when:"6 weeks",tags:"Research / Material Science / Prototyping / CAD / UI/UX",
     text:["A tactile liner, pad and app that let visually impaired women manage their periods on their own. The liner tells her when her period has started; the pad tells her when it’s time to change. Both answer by touch, with raised dots she can feel from outside her underwear."],
     figs:[],extra:()=>ownExtra()},
-  deck:{name:"Nothing Deck",bg:"#d8d7d6",still:"img/nd-hero1.jpg",photo:true,hov:"img/nd-hero3.jpg",hero:"img/nd-hero1.jpg",
-    team:"Team: Justin Miller",when:"3 weeks · Concept for Nothing (unaffiliated)",tags:"Research / Prototyping / UI/UX — Fusion, Blender, Figma, Visual Studio Code",
+  deck:{name:"Nothing Deck",bg:"#d8d7d6",still:"img/nd-hero1.webp",photo:true,hov:"img/nd-hero3.webp",hero:"img/nd-hero1.webp",
+    team:"Team: Mahi Bhartia, Justin Miller",when:"3 weeks · Concept for Nothing (unaffiliated)",tags:"Research / Prototyping / UI/UX — Fusion, Blender, Figma, Visual Studio Code",
     text:["Charge it. Split it. Play it.",
           "Nothing Deck lives on your nightstand or desk. Drop any wireless-charging device on it and it starts charging. Place your phone there and a custom browser interface opens, so you can play separate songs on each speaker, mix them, or run both as a pair for a little weekend DJ-ing.",
           "Heading out, the speakers come off the charger as portable Bluetooth speakers, and the charger itself can travel with you. A manufacturing-first concept: the whole deck needs only two SKUs."],
-    figs:[["img/nd-hero2.jpg","Two speakers, one charger. The same speaker, rotated, sits on either end."]],
+    figs:[["img/nd-hero2.webp","Two speakers, one charger. The same speaker, rotated, sits on either end."]],
     extra:()=>deckExtra()},
   kaafi:{name:"Kaafi",bg:"#dbe6ed",still:"img/kf-home.webp",photo:true,hov:"img/kf-hov2.webp",hero:"img/kf-hero.webp",cutHero:true,
     team:"",when:"14 weeks",tags:"Research / CAD / 3D Modelling / Rendering / Manufacturing",
@@ -366,16 +393,16 @@ const P = {
           "Sip Safe is packaged like a tampon, so it slips into any bag without a second glance. The lollipop is made with electrolytes, so even when your drink is safe, it helps you stay hydrated. It works quietly in the background, blending into Gen Z rave culture, wherever the night takes you."],
     figs:[],extra:()=>sipExtra()},
   "own-id":{name:"Own. identity & packaging",still:"img/owll.jpg",photo:true,hov:"img/owll.jpg",hero:"img/owll.jpg",
-    team:"Team: Kimaaya Khanduja",when:"Part of Own.",tags:"Identity / Packaging / Braille",
+    team:"Team: Mahi Bhartia, Kimaaya Khanduja",when:"Part of Own.",tags:"Identity / Packaging / Braille",
     text:["The packaging carries Own.’s tactile language through to the box: Braille, raised markers and high-contrast black-and-white type, so every pack can be told apart by touch."],figs:[]},
-  "own-app":{name:"Own. app",still:"img/owll-app.jpg",photo:true,hov:"img/owll-app.jpg",hero:"img/owll-app.jpg",
-    team:"Team: Kimaaya Khanduja",when:"Part of Own.",tags:"UI/UX / Accessibility",
+  "own-app":{name:"Own. app",still:"img/owll-app.webp",photo:true,hov:"img/owll-app.webp",hero:"img/owll-app.webp",
+    team:"Team: Mahi Bhartia, Kimaaya Khanduja",when:"Part of Own.",tags:"UI/UX / Accessibility",
     text:["A voice-first period tracker that asks one question at a time. High contrast, large type set in APHont, and fully usable with a screen reader."],figs:[]},
   "eggs-web":{name:"Eggsplorers website",still:"img/eggs-web.jpg",photo:true,hov:"img/eggs-web.jpg",hero:"img/eggs-web.jpg",
     team:"",when:"Part of Eggsplorers",tags:"Web / UI",
     text:["A parent-facing website that explains the science behind each activity in the kit, so learning continues beyond the box."],figs:[]},
-  "deck-ui":{name:"Nothing Deck interface",still:"img/deck-ui.jpg",photo:true,hov:"img/deck-ui.jpg",hero:"img/deck-ui.jpg",
-    team:"Team: Justin Miller",when:"Part of Nothing Deck",tags:"UI / Interaction",
+  "deck-ui":{name:"Nothing Deck interface",still:"img/deck-ui.webp",photo:true,hov:"img/deck-ui.webp",hero:"img/deck-ui.webp",
+    team:"Team: Mahi Bhartia, Justin Miller",when:"Part of Nothing Deck",tags:"UI / Interaction",
     text:["A browser-based DJ interface that opens when a phone is placed on the dock: play, mix and split tracks across both speakers, styled after the Nothing X app."],figs:[]}
 };
 
@@ -417,8 +444,8 @@ const STEPS=[50,25,25,55,30,50,30,50]; // vertical rhythm between thumbs, in vw 
 function indexHTML(ids){
   return `<div class="index" data-ids="${ids.join(",")}">${ids.map((id,i)=>{const p=P[id];
     return `<a class="thumb reveal ${i%2?"l":"r"}" href="#${id}" data-go="${id}" aria-label="${p.name}">
-      <img class="still${p.photo?" photo":""}" src="${p.still}" alt="${p.name}">
-      ${p.hov!==p.still?`<img class="hov" src="${p.hov}" alt="">`:""}
+      <img decoding="async" class="still${p.photo?" photo":""}" src="${p.still}" alt="${p.name}">
+      ${p.hov!==p.still?`<img decoding="async" class="hov" src="${p.hov}" alt="">`:""}
     </a>`}).join("")}</div>`;
 }
 function layoutIndex(root){
@@ -426,32 +453,32 @@ function layoutIndex(root){
     ix.style.height="";ix.querySelectorAll(".thumb").forEach(t=>t.style.top="");
   });
 }
-const chip=(id,src)=>`<a class="chip" href="#${id}" data-go="${id}" aria-label="${P[id].name}"><img src="${src}" alt=""></a>`;
-function home(){return `<h1 class="bigintro reveal">Hi, I’m <mark>Mahi</mark> ${chip("own","img/own-home.jpg")} a product designer from Assam, India, now in New York ${chip("eggs","img/eg-village.webp")} drawn to texture, light ${chip("kaafi","img/kf-home.webp")} and the quiet language of objects.</h1>${indexHTML(PRODUCT)}`}
+const chip=(id,src)=>`<a class="chip" href="#${id}" data-go="${id}" aria-label="${P[id].name}"><img decoding="async" src="${src}" alt=""></a>`;
+function home(){return `<h1 class="bigintro reveal">Hi, I’m <mark>Mahi</mark> ${chip("own","img/own-home.webp")} a product designer from Assam, India, now in New York. ${chip("eggs","img/eg-village.webp")} Drawn to texture, light and the quiet language of objects. ${chip("kaafi","img/kf-home.webp")}</h1>${indexHTML(PRODUCT)}`}
 const SITES=[
   {name:"Nothing Deck",line:"A browser-based DJ interface for the Nothing Deck: a song per speaker, an equaliser each, and a crossfader to mix them.",
-   url:"https://nothingdeck.netlify.app",shots:["img/deck-ui.jpg"],pack:[]},
+   url:"https://nothingdeck.netlify.app",shots:["img/deck-ui.webp"],pack:[]},
   {name:"Own.",line:"A voice-first period tracker that asks one question at a time, with packaging that speaks Braille.",
-   url:"https://app-own.netlify.app",phone:true,shots:["img/own-screen.jpg"],pack:["img/own-pack-2.jpg"],more:["img/own-pack-1.jpg","img/own-pack-4.jpg","img/own-pack-3.jpg","img/own-pack-5.jpg"]},
+   url:"https://app-own.netlify.app",phone:true,shots:["img/own-screen.jpg"],pack:["img/own-pack-2.webp"],more:["img/own-pack-1.webp","img/own-pack-4.webp","img/own-pack-3.webp","img/own-pack-5.webp"]},
   {name:"Eggsplorers",line:"A parent-facing website and a guidebook zine that walk kids and grown-ups through the eggshell play kit.",
    url:"https://eggsplorers.netlify.app",shots:["img/eggs-web.jpg"],pack:[],zine:8},
   {name:"Align Within × Sukoon",line:"The website for Sukoon — A Wellness Space, and Align Within, the guided wellness journal I designed and published with Blue Rose Publishers. 650+ copies sold.",
-   url:"https://sukoonwellnesspace.com",shots:[],pack:["img/aw-2.jpg"],packLabel:"Align Within, a wellness journal",
-   more:["img/aw-1.jpg","img/aw-3.jpg"],
+   url:"https://sukoonwellnesspace.com",shots:[],pack:["img/aw-2.webp"],packLabel:"Align Within, a wellness journal",
+   more:["img/aw-1.webp","img/aw-3.webp"],
    links:[["Shop now ↗","https://sukoonwellnesspace.com/product/align/"],["Blue Rose Publishers ↗","https://blueroseone.com/store/product/align-within"]]},
   {name:"Plan - B leaflet (Unaffiliated)",line:"No Small Print: rethinking how we communicate emergency contraception.",
    print:true,
    body:"Emergency contraception is time-sensitive, yet the information that comes with it is often dense, clinical and hard to navigate. This project reimagines the Plan B One-Step leaflet, using visual hierarchy, plain language and clear iconography to make essential medical information easier to understand.",
-   pair:["img/pb-leaflet.jpg","img/pb-hands.jpg"],
-   more:["img/pb-research.jpg","img/pb-hands2.jpg"],note:"Mockups generated with AI."}
+   pair:["img/pb-leaflet.webp","img/pb-hands.webp"],
+   more:["img/pb-research.webp","img/pb-hands2.webp"],note:"Mockups generated with AI."}
 ];
 function zineHTML(n){
   const leaves=[];for(let i=1;i<=n;i+=2)leaves.push([i,i+1]);
   return `<div class="zinewrap"><p class="ztitle">The guidebook zine</p>
     <div class="book closed-front" data-n="${leaves.length}" data-at="0">
       ${leaves.map(([f,b],i)=>`<div class="leaf" style="z-index:${leaves.length-i}" data-i="${i}">
-        <div class="face front"><img src="img/zine-${f}.jpg" alt="Zine page ${f}"></div>
-        <div class="face back"><img src="img/zine-${b}.jpg" alt="Zine page ${b}"></div></div>`).join("")}
+        <div class="face front"><img decoding="async" src="img/zine-${f}.jpg" alt="Zine page ${f}"></div>
+        <div class="face back"><img decoding="async" src="img/zine-${b}.jpg" alt="Zine page ${b}"></div></div>`).join("")}
     </div>
     <div class="zctl"><button data-z="-1" aria-label="Previous page">←</button><span class="zcount">Cover</span><button data-z="1" aria-label="Next page">→</button></div>
     <p class="shint">Click the pages to flip through</p></div>`;
@@ -474,32 +501,32 @@ function comms(){
   <div class="sites">${SITES.map(x=>`
     <section class="site reveal" id="site-${x.name.toLowerCase().replace(/[^a-z]/g,"").slice(0,8)}">
       <div class="shead"><div><h2>${x.name}</h2><p>${x.line}</p></div><div class="slinks">${x.url?`<a class="ext" href="${x.url}" target="_blank" rel="noopener">Visit site ↗</a>`:""}${(x.links||[]).map(([t,u])=>`<a class="ext" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>
-      ${x.print?`<p class="sbody">${x.body}</p><div class="pair">${x.pair.map(p=>`<img src="${p}" alt="${x.name}" loading="lazy">`).join("")}</div>
-        ${x.more.map(m=>`<img class="wide" src="${m}" alt="${x.name}" loading="lazy">`).join("")}${x.note?`<p class="shint">${x.note}</p>`:""}`:`
+      ${x.print?`<p class="sbody">${x.body}</p><div class="pair">${x.pair.map(p=>`<img decoding="async" src="${p}" alt="${x.name}" loading="lazy">`).join("")}</div>
+        ${x.more.map(m=>`<img decoding="async" class="wide" src="${m}" alt="${x.name}" loading="lazy">`).join("")}${x.note?`<p class="shint">${x.note}</p>`:""}`:`
       <div class="srow${x.pack.length?(x.phone?" phonerow":" withpack"):""}">
         ${x.phone?`<div class="phonewrap"><div class="phone"><span class="notch"></span>
-          ${!framed?`<iframe src="${x.url}" title="${x.name}" loading="lazy"></iframe>`
-            :`<div class="scroller">${x.shots.map(s=>`<img src="${s}" alt="${x.name}" loading="lazy">`).join("")}</div>`}
+          ${!framed?`<iframe data-src="${x.url}" title="${x.name}"></iframe>`
+            :`<div class="scroller">${x.shots.map(s=>`<img decoding="async" src="${s}" alt="${x.name}" loading="lazy">`).join("")}</div>`}
         </div></div>`:`<div class="win">
           <div class="chrome"><i></i><i></i><i></i><span>${x.url?x.url.replace("https://",""):x.name}</span></div>
-          ${x.url&&!framed?`<iframe src="${x.url}" title="${x.name}" loading="lazy"></iframe>`
-            :x.shots.length?`<div class="scroller">${x.shots.map(s=>`<img src="${s}" alt="${x.name}" loading="lazy">`).join("")}</div>`
+          ${x.url&&!framed?`<iframe data-src="${x.url}" title="${x.name}"></iframe>`
+            :x.shots.length?`<div class="scroller">${x.shots.map(s=>`<img decoding="async" src="${s}" alt="${x.name}" loading="lazy">`).join("")}</div>`
             :`<a class="sitecard" href="${x.url}" target="_blank" rel="noopener"><b>${x.url.replace("https://","")}</b>The live site appears here once your portfolio is online. Visit it ↗</a>`}
         </div>`}
-        ${x.pack.length?`<div class="pack">${x.pack.map(p=>`<img src="${p}" alt="${x.name} packaging" loading="lazy">`).join("")}<span>${x.packLabel||"Packaging"}</span></div>`:""}
+        ${x.pack.length?`<div class="pack">${x.pack.map(p=>`<img decoding="async" src="${p}" alt="${x.name} packaging" loading="lazy">`).join("")}<span>${x.packLabel||"Packaging"}</span></div>`:""}
       </div>
       <p class="shint">${x.phone?"Try the app: scroll and tap inside the phone":"Scroll inside the window"}</p>
       ${x.zine?zineHTML(x.zine):""}
-      ${x.more?`<div class="more">${x.more.map(m=>`<img src="${m}" alt="${x.name} packaging" loading="lazy">`).join("")}</div>`:""}`}
+      ${x.more?`<div class="more">${x.more.map(m=>`<img decoding="async" src="${m}" alt="${x.name} packaging" loading="lazy">`).join("")}</div>`:""}`}
     </section>`).join("")}</div>`;
 }
 function project(id){const p=P[id];const list=COMMS.includes(id)?COMMS:PRODUCT;
   return `<article class="proj">
-    <div class="hero reveal${p.cutHero?" cut":""}"><img src="${p.hero}" alt="${p.name}"></div>
-    ${p.logo?`<h1 class="reveal plogo${p.logoBig?" big":""}"><img src="${p.logo}" alt="${p.name}"></h1>`:`<h1 class="reveal">${p.name}</h1>`}
+    <div class="hero reveal${p.cutHero?" cut":""}"><img decoding="async" src="${p.hero}" alt="${p.name}"></div>
+    ${p.logo?`<h1 class="reveal plogo${p.logoBig?" big":""}"><img decoding="async" src="${p.logo}" alt="${p.name}"></h1>`:`<h1 class="reveal">${p.name}</h1>`}
     <div class="text reveal">${p.text.map(t=>`<p>${t}</p>`).join("")}</div>
     <div class="meta reveal${p.metaDark?" dark":""}"><p class="when">${p.when}</p>${p.team?`<p class="team">${p.team}</p>`:""}<p class="tags">${p.tags}</p></div>
-    ${p.figs.map(([s,c])=>`<figure class="reveal"><img src="${s}" alt="" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("")}
+    ${p.figs.map(([s,c])=>`<figure class="reveal"><img decoding="async" src="${s}" alt="" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("")}
     ${p.extra?p.extra():""}
   </article><div class="spacer"></div>${indexHTML(list)}`}
 const HOTS=[
@@ -524,26 +551,26 @@ function deckExtra(){
     <p>Its sub-brand, CMF by Nothing (Colour, Material, Finish), carries the same thinking into brighter, more affordable products with bold colour and modular parts. The shared goal: make tech feel fun again.</p>
     <p><a class="ext" href="https://nothing.tech" target="_blank" rel="noopener">nothing.tech ↗</a></p>
   </div>
-  <figure class="reveal dots"><img src="img/nd-dots.jpg" alt="Dot-matrix wordmark"></figure>
+  <figure class="reveal dots"><img decoding="async" src="img/nd-dots.jpg" alt="Dot-matrix wordmark"></figure>
   <div class="mood reveal">
-    ${["headphone","phone","orange","watch","earbuds","headphone-back","speakers-sm","speakers-pair","speakers-group"].map(n=>`<img src="img/nd-mood-${n}.jpg" alt="" loading="lazy">`).join("")}
+    ${["headphone","phone","orange","watch","earbuds","headphone-back","speakers-sm","speakers-pair","speakers-group"].map(n=>`<img decoding="async" src="img/nd-mood-${n}.jpg" alt="" loading="lazy">`).join("")}
   </div>
   <p class="credit">Moodboard images: Nothing and CMF by Nothing.</p>
 
   <h3 class="sub reveal">Inside the DECK</h3>
   <p class="hint reveal">Hover over a part.</p>
   <div class="explode reveal" id="explode">
-    <div class="zoom"><img src="img/nd-exploded.jpg" alt="Semi-exploded view of Nothing Deck">
+    <div class="zoom"><img decoding="async" src="img/nd-exploded.webp" alt="Semi-exploded view of Nothing Deck">
     ${HOTS.map(([x,y,t,d],i)=>`<button class="hot" style="left:${x*100}%;top:${y*100}%" data-i="${i}" aria-label="${t}"><i></i><span class="tip ${x>.6?"left":""}"><b>${t}</b>${d}</span></button>`).join("")}
   </div></div>
 
-  <figure class="reveal collage"><img class="big" src="img/nd-hero1.jpg" alt="" loading="lazy"><img src="img/nd-hero3.jpg" alt="" loading="lazy"><img src="img/nd-hero2.jpg" alt="" loading="lazy"><figcaption>The mesh pattern is generated from a maths function (m = 0.98, j = 0.07, k = 0.02). Battery life is estimated at up to 20 hours with a battery management system.</figcaption></figure>
+  <figure class="reveal collage"><img decoding="async" class="big" src="img/nd-hero1.webp" alt="" loading="lazy"><img decoding="async" src="img/nd-hero3.webp" alt="" loading="lazy"><img decoding="async" src="img/nd-hero2.webp" alt="" loading="lazy"><figcaption>The mesh pattern is generated from a maths function (m = 0.98, j = 0.07, k = 0.02). Battery life is estimated at up to 20 hours with a battery management system.</figcaption></figure>
   <h3 class="sub reveal">UI/UX</h3>
   <div class="text reveal"><p>When a phone starts charging, a pop-up opens a browser-based interface that works with any streaming service. Give each speaker its own song and equaliser, crossfade between them, or play both together for a little weekend DJ-ing, adapting DJ tools from the Nothing X app. Try it below.</p></div>
   <div class="live reveal">
     <div class="chrome"><i></i><i></i><i></i><span>nothingdeck.netlify.app</span></div>
     ${!IN_CLAUDE
-      ? `<iframe src="https://nothingdeck.netlify.app" title="Nothing Deck interface" loading="lazy" allow="autoplay"></iframe>`
+      ? `<iframe data-src="https://nothingdeck.netlify.app" title="Nothing Deck interface" allow="autoplay"></iframe>`
       : `<a class="livecard" href="https://nothingdeck.netlify.app" target="_blank" rel="noopener"><span>DECK.</span>Open the live interface ↗</a>`}
   </div>
   <p><a class="ext" href="https://nothingdeck.netlify.app" target="_blank" rel="noopener">Open in a new tab ↗</a></p>
@@ -582,19 +609,19 @@ function sipExtra(){
   <p class="src reveal" style="margin-top:14px">Adapted from existing drug test strips.</p>
 
   ${sec("04","Ideation")}
-  <figure class="reveal" style="margin-top:0"><img src="img/ss-sketch1.webp" alt="Sketches of top shapes" loading="lazy" style="border-radius:4px"></figure>
-  <figure class="reveal" style="margin-top:14px"><img src="img/ss-sketch2.webp" alt="Sketches of stick and hook forms" loading="lazy" style="border-radius:4px"></figure>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/ss-sketch1.webp" alt="Sketches of top shapes" loading="lazy" style="border-radius:4px"></figure>
+  <figure class="reveal" style="margin-top:14px"><img decoding="async" src="img/ss-sketch2.webp" alt="Sketches of stick and hook forms" loading="lazy" style="border-radius:4px"></figure>
   <div class="text reveal"><p>Tops that feel like candy, and sticks that hook onto a rim like a cocktail stirrer. The hook and the soft star became the direction.</p></div>
-  <div class="sspro reveal"><img src="img/ss-proto.webp" alt="3D-printed and cardboard prototypes" loading="lazy"><img src="img/ss-held.webp" alt="Sip Safe prototype held in hand" loading="lazy"></div>
+  <div class="sspro reveal"><img decoding="async" src="img/ss-proto.webp" alt="3D-printed and cardboard prototypes" loading="lazy"><img decoding="async" src="img/ss-held.webp" alt="Sip Safe prototype held in hand" loading="lazy"></div>
   <p class="cap2">3D-printed sticks and tops, cardboard mock-ups, and the first full prototype with an electrolyte top and test strip.</p>
 
   ${sec("05","How it works")}
   <div class="ssteps reveal">
-    <figure><img src="img/ss-hang.webp" alt="" loading="lazy"><figcaption>Hang it on the glass</figcaption></figure>
-    <figure><img src="img/ss-dip.webp" alt="" loading="lazy"><figcaption>1. Dip the test</figcaption></figure>
-    <figure><img src="img/ss-wait.webp" alt="" loading="lazy"><figcaption>2. Wait 3–5 minutes</figcaption></figure>
+    <figure><img decoding="async" src="img/ss-hang.webp" alt="" loading="lazy"><figcaption>Hang it on the glass</figcaption></figure>
+    <figure><img decoding="async" src="img/ss-dip.webp" alt="" loading="lazy"><figcaption>1. Dip the test</figcaption></figure>
+    <figure><img decoding="async" src="img/ss-wait.webp" alt="" loading="lazy"><figcaption>2. Wait 3–5 minutes</figcaption></figure>
   </div>
-  <figure class="reveal" style="margin-top:14px"><img src="img/ss-read.webp" alt="Reading the test strip" loading="lazy" style="border-radius:4px"><figcaption class="cap2">3. Read the test</figcaption></figure>
+  <figure class="reveal" style="margin-top:14px"><img decoding="async" src="img/ss-read.webp" alt="Reading the test strip" loading="lazy" style="border-radius:4px"><figcaption class="cap2">3. Read the test</figcaption></figure>
   <div class="two reveal" style="margin-top:60px">
     <div><b>Lollipop stick and test strip</b><p>The strip runs along the stick and is read at the tip.</p></div>
     <div><b>Packaged like a tampon</b><p>Slips into any bag without a second glance.</p></div>
@@ -620,10 +647,10 @@ function kaafiExtra(){
 
   ${sec("01","Design process")}
   <p class="lab reveal">Design 1: bird-inspired</p>
-  <div class="kgrid3 reveal"><img src="img/kf-d1a.webp" alt="" loading="lazy"><img src="img/kf-d1b.webp" alt="" loading="lazy"><img src="img/kf-d1c.webp" alt="" loading="lazy"></div>
+  <div class="kgrid3 reveal"><img decoding="async" src="img/kf-d1a.webp" alt="" loading="lazy"><img decoding="async" src="img/kf-d1b.webp" alt="" loading="lazy"><img decoding="async" src="img/kf-d1c.webp" alt="" loading="lazy"></div>
   <div class="text reveal"><p>A tall pitcher with a curved, bird-like handle and spout. The thin handle could break easily, and the knob wasn’t comfortable or ergonomic to press.</p></div>
   <p class="lab reveal">Design 2: the to-go French press</p>
-  <figure class="reveal" style="margin-top:0"><img src="img/kf-design2.webp" alt="Design 2 development in CAD" loading="lazy"></figure>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/kf-design2.webp" alt="Design 2 development in CAD" loading="lazy"></figure>
   <div class="text reveal"><p>The handle became a rubber sleeve, a hinged sippy-cup lip lets you drink or pour directly, and the plunger lifts out, so it’s easier to clean and prep.</p></div>
 
   ${sec("02","Design intent")}
@@ -636,7 +663,7 @@ function kaafiExtra(){
 
   ${sec("03","Materials")}
   <div class="kmat reveal">
-    <img src="img/kf-front.webp" alt="Kaafi front view" loading="lazy">
+    <img decoding="async" src="img/kf-front.webp" alt="Kaafi front view" loading="lazy">
     <div>
       <div class="kitem"><b>Stainless steel body</b><p>Rust-resistant, long-lasting and recyclable.</p></div>
       <div class="kitem"><b>Silicone sleeve</b><p>Grip and insulation, and it comes off.</p></div>
@@ -645,13 +672,13 @@ function kaafiExtra(){
   </div>
 
   ${sec("04","How it’s made")}
-  <figure class="reveal" style="margin-top:20px;text-align:center"><img src="img/kf-ex2.webp" alt="Kaafi exploded view" loading="lazy" style="width:min(520px,70%);display:inline-block"></figure>
+  <figure class="reveal" style="margin-top:20px;text-align:center"><img decoding="async" src="img/kf-ex2.webp" alt="Kaafi exploded view" loading="lazy" style="width:min(520px,70%);display:inline-block"></figure>
   <div class="two reveal" style="margin-top:50px">
     <div><b>Body and lid</b><p>3-part hydroforming</p></div>
     <div><b>Rubber sleeve</b><p>Injection moulding</p></div>
   </div>
   <p class="lab reveal">Internal plunger system</p>
-  <div class="pair2 reveal kpair" style="margin-top:0"><img src="img/kf-plunger1.webp" alt="" loading="lazy"><img src="img/kf-plunger2.webp" alt="" loading="lazy"></div>
+  <div class="pair2 reveal kpair" style="margin-top:0"><img decoding="async" src="img/kf-plunger1.webp" alt="" loading="lazy"><img decoding="async" src="img/kf-plunger2.webp" alt="" loading="lazy"></div>
   <ul class="olist reveal" style="margin-top:20px">
     <li><b>Rod:</b> CNC machining and threading</li>
     <li><b>Filter mesh:</b> stamping and edge crimping</li>
@@ -661,7 +688,7 @@ function kaafiExtra(){
   </ul>
 
   ${sec("05","Technical drawing")}
-  <figure class="reveal" style="margin-top:0"><img src="img/kf-drawing.webp" alt="Technical drawing of Kaafi" loading="lazy" style="border-radius:4px"></figure>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/kf-drawing.webp" alt="Technical drawing of Kaafi" loading="lazy" style="border-radius:4px"></figure>
 
   ${sec("06","Lifecycle and sustainability")}
   <div class="kmat reveal" style="grid-template-columns:1.3fr 1fr">
@@ -670,10 +697,10 @@ function kaafiExtra(){
       <p>The body and plunger are stainless steel: durable, food safe and fully recyclable. The removable rubber sleeve adds comfort without getting in the way of taking it apart.</p>
       <p>Compact and lightweight, Kaafi keeps shipping impact low and is built for everyday use, so it doesn’t need replacing. At end of life, the materials separate easily, so sorting and recycling are straightforward.</p>
     </div>
-    <div><img src="img/kf-eco.webp" alt="Eco-cost comparison of NBR rubber and stainless steel 304" loading="lazy" style="border-radius:4px"><p class="cap2" style="font-size:13px">Eco-cost and carbon footprint per kg: NBR rubber vs stainless steel 304.</p></div>
+    <div><img decoding="async" src="img/kf-eco.webp" alt="Eco-cost comparison of NBR rubber and stainless steel 304" loading="lazy" style="border-radius:4px"><p class="cap2" style="font-size:13px">Eco-cost and carbon footprint per kg: NBR rubber vs stainless steel 304.</p></div>
   </div>
 
-  <div class="pair2 reveal kpair" style="margin-top:130px"><img src="img/kf-small1.webp" alt="" loading="lazy"><img src="img/kf-small2.webp" alt="" loading="lazy"></div>`;
+  <div class="pair2 reveal kpair" style="margin-top:130px"><img decoding="async" src="img/kf-small1.webp" alt="" loading="lazy"><img decoding="async" src="img/kf-small2.webp" alt="" loading="lazy"></div>`;
 }
 
 function eggsExtra(){
@@ -700,34 +727,34 @@ function eggsExtra(){
   <p class="src reveal">Sources: Wikipedia, “Eggshell membrane separation process”; WATTAgNet.</p>
   <div class="text reveal"><p>Eggshells are used every day and then ignored. They’re natural, abundant and safe, and a material made from them can go back to the earth when play is over.</p></div>
   <p class="lab reveal">Collecting and processing</p>
-  <figure class="reveal" style="margin-top:0"><img src="img/eg-process.jpg" alt="" loading="lazy"></figure>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/eg-process.webp" alt="" loading="lazy"></figure>
   <p class="cap2">Convincing cafés and bakeries to save their shells, then washing, drying, crushing and grinding them. What’s the right grind size?</p>
   <p class="lab reveal">Material experiments</p>
-  <div class="floaty reveal"><img src="img/eg-mix1.webp" alt="" loading="lazy"><img src="img/eg-mix3.webp" alt="" loading="lazy"><img src="img/eg-mix2.webp" alt="" loading="lazy"><img src="img/eg-baked.webp" alt="" loading="lazy"></div>
+  <div class="floaty reveal"><img decoding="async" src="img/eg-mix1.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-mix3.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-mix2.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-baked.webp" alt="" loading="lazy"></div>
   <div class="text reveal"><p>We tested a range of biomaterials, fine versus coarse grinds, and different binders: flour, starch and gum. Ratios, recipes and, above all, simplicity, so a 7-year-old could make it at the kitchen table.</p></div>
   <div class="two reveal">
     <div><b>Limits</b><p>Too much water → cracking.<br>Too little binder → crumbly.</p></div>
     <div><b>Opportunity</b><p>Kneads like dough. Unmolds cleanly. Bakes light but strong.</p></div>
   </div>
-  <div class="floaty three reveal"><img src="img/eg-mushroom.webp" alt="" loading="lazy"><img src="img/eg-cutters.webp" alt="" loading="lazy"><img src="img/eg-car.webp" alt="" loading="lazy"></div>
+  <div class="floaty three reveal"><img decoding="async" src="img/eg-mushroom.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-cutters.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-car.webp" alt="" loading="lazy"></div>
   <div class="text reveal"><p>Cookie cutters worked great. We leaned into chunky, iconic forms instead of intricate ones, and designed pieces with short, meaningful lifespans.</p></div>
   <p class="lab reveal">The molds</p>
-  <figure class="reveal" style="margin-top:0"><img src="img/eg-p-molds.webp" alt="3D-printed molds: houses, a car, trees, a star and a heart" loading="lazy"></figure>
-  <div class="pair2 reveal"><img src="img/eg-p-molds-angle.webp" alt="" loading="lazy"><img src="img/eg-p-car.webp" alt="" loading="lazy"></div>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/eg-p-molds.webp" alt="3D-printed molds: houses, a car, trees, a star and a heart" loading="lazy"></figure>
+  <div class="pair2 reveal"><img decoding="async" src="img/eg-p-molds-angle.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-p-car.webp" alt="" loading="lazy"></div>
   <p class="cap2">3D-printed tree, house and car molds, and a finished eggshell car fresh out of the oven.</p>
 
   ${sec("03","Introducing Eggsplorers",1)}
-  <figure class="reveal" style="margin-top:40px"><img src="img/eg-p-closed.webp" alt="The Eggsplorers plywood box" loading="lazy"></figure>
+  <figure class="reveal" style="margin-top:40px"><img decoding="async" src="img/eg-p-closed.webp" alt="The Eggsplorers plywood box" loading="lazy"></figure>
   <div class="text reveal"><p>A plywood box that doubles as long-term storage, filled with everything needed to make, mould and play.</p></div>
-  <figure class="reveal" style="margin-top:40px"><img src="img/eg-p-open-angle.webp" alt="Inside the Eggsplorers box" loading="lazy"></figure>
-  <div class="pair2 reveal"><img src="img/eg-p-side-chick.webp" alt="" loading="lazy"><img src="img/eg-p-side-info.webp" alt="" loading="lazy"></div>
+  <figure class="reveal" style="margin-top:40px"><img decoding="async" src="img/eg-p-open-angle.webp" alt="Inside the Eggsplorers box" loading="lazy"></figure>
+  <div class="pair2 reveal"><img decoding="async" src="img/eg-p-side-chick.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-p-side-info.webp" alt="" loading="lazy"></div>
   <p class="cap2">Eggie, the mascot, tells the story on every side of the box, alongside the safety note and a QR code for parents.</p>
   <p class="lab reveal">In the kit</p>
-  <figure class="reveal" style="margin-top:0"><img src="img/eg-p-pouches.webp" alt="Ingredient pouches" loading="lazy"></figure>
-  <div class="pair2 reveal"><img src="img/eg-p-cover.webp" alt="" loading="lazy"><img src="img/eg-p-booklet.webp" alt="" loading="lazy"></div>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/eg-p-pouches.webp" alt="Ingredient pouches" loading="lazy"></figure>
+  <div class="pair2 reveal"><img decoding="async" src="img/eg-p-cover.webp" alt="" loading="lazy"><img decoding="async" src="img/eg-p-booklet.webp" alt="" loading="lazy"></div>
   <p class="text reveal">Eggshell powder, binder and natural colours (cocoa, turmeric, matcha, beetroot, spirulina), each with a fun fact. Molds, a village board, the spinner, a kid-facing instruction booklet and a QR code to a parent-facing website.</p>
   <p class="lab reveal">The village</p>
-  <figure class="reveal" style="margin-top:0"><img src="img/eg-village.webp" alt="Baked eggshell trees and houses on the cork village board" loading="lazy"></figure>
+  <figure class="reveal" style="margin-top:0"><img decoding="async" src="img/eg-village.webp" alt="Baked eggshell trees and houses on the cork village board" loading="lazy"></figure>
   <p class="cap2">Baked, coloured with natural powders and set out on the cork village board.</p>
   <p class="lab reveal">End of life</p>
   <div class="eol reveal">
@@ -777,14 +804,7 @@ function ownExtra(){
     <div class="arrow">→</div>
     <div><span>After</span><p>Signal when it starts and when to change, by touch. Measure through time and fullness, not volume.</p></div>
   </div>
-  <div class="collage reveal">
-    <img class="tall" src="img/own-ideation.jpg" alt="" loading="lazy">
-    <img src="img/own-sketch-pad.jpg" alt="" loading="lazy">
-    <img src="img/own-sketch-dots.jpg" alt="" loading="lazy">
-    <img src="img/own-proto-thread.jpg" alt="" loading="lazy">
-    <img src="img/own-glue.jpg" alt="" loading="lazy">
-    <img src="img/own-proto-dots.jpg" alt="" loading="lazy">
-  </div>
+  <figure class="reveal" style="margin-top:50px"><img decoding="async" src="img/own-process.webp" alt="Ideation wall, sketches of tactile markers and placement, and early pad prototypes in the workshop" loading="lazy" style="border-radius:4px"></figure>
   <p class="cap2">Ideation wall, early sketches and first prototypes: mapping volume, routing threads to the wings, and testing raised dots on real pads.</p>
 
   ${sec("03","A menstrual system",1)}
@@ -807,25 +827,15 @@ function ownExtra(){
   <div class="text reveal"><p>A material can’t count hours, so the pad measures fullness instead. A cotton thread runs down the core and branches into both wings. It only starts carrying blood once the core is soaked, like a slow fuse, then passes under seven sealed dots per wing that rise one by one. On a heavy day they rise sooner, exactly when she needs to change.</p></div>
 
   ${sec("06","Experiments: the gate")}
-  <figure class="reveal"><img src="img/own-setup.jpg" alt="" loading="lazy"></figure>
-  <div class="grid3 reveal"><img src="img/own-pour.jpg" alt="" loading="lazy"><img src="img/own-gel-cup.jpg" alt="" loading="lazy"><img src="img/own-ph.jpg" alt="" loading="lazy"></div>
-  <div class="text reveal">
-    <p>We cast sodium alginate films and set them in a calcium chloride bath. The first recipes either dissolved or set so tight that nothing passed through. Too thick, and blood couldn’t open the gate at all.</p>
-    <p><b>What worked:</b> 2 g sodium alginate, 100 ml distilled water and 1 g glycerine, set for 5 minutes in calcium chloride. The glycerine kept the film flexible; the short bath kept it thin enough to open for blood only.</p>
-  </div>
-  <div class="pair2 reveal"><img src="img/own-gel-wet.jpg" alt="" loading="lazy"><img src="img/own-gel-dried.jpg" alt="" loading="lazy"></div>
-  <figure class="reveal"><img src="img/own-gate-dried-labels.jpg" alt="" loading="lazy"><figcaption>Dried films. Without glycerine they curled and cracked; with it they stayed clear and flat.</figcaption></figure>
+  <figure class="reveal"><img decoding="async" src="img/own-setup.webp" alt="" loading="lazy"></figure>
+  <div class="grid3 reveal"><img decoding="async" src="img/own-pour.webp" alt="" loading="lazy"><img decoding="async" src="img/own-gel-cup.jpg" alt="" loading="lazy"><img decoding="async" src="img/own-ph.jpg" alt="" loading="lazy"></div>
+  <div class="pair2 reveal"><img decoding="async" src="img/own-gel-wet.webp" alt="" loading="lazy"><img decoding="async" src="img/own-gel-dried.jpg" alt="" loading="lazy"></div>
 
-  ${sec("07","Experiments: channel and amplifier")}
-  <figure class="reveal"><img src="img/own-liner-poc.jpg" alt="" loading="lazy"><figcaption>Proof of concept: confined SAP from 0.05 to 0.02 g, a wick channel and an alginate gate, before and after 5 ml of blood simulant. We recorded time, distance, swelling and the ratio of blood to swelling.</figcaption></figure>
-  <div class="pairnat reveal"><img src="img/own-amp-board2.jpg" alt="" loading="lazy"><img src="img/own-amp-result.jpg" alt="" loading="lazy"></div>
-  <div class="text reveal"><p>A second board compared confined and loose SAP. Confined SAP rose into a firm, countable dot; loose SAP just spread. <b>0.05 g of SAP through a 4 mm channel</b> transferred blood after the pad reached saturation, or within 4 hours.</p></div>
-
-  ${sec("08","Why dots")}
-  <div class="pair2 reveal"><img src="img/own-braille.jpg" alt="Reading braille" loading="lazy"><img src="img/own-paving.jpg" alt="Tactile paving" loading="lazy"></div>
+  ${sec("07","Why dots")}
+  <div class="pair2 reveal"><img decoding="async" src="img/own-braille.jpg" alt="Reading braille" loading="lazy"><img decoding="async" src="img/own-paving.jpg" alt="Tactile paving" loading="lazy"></div>
   <div class="text reveal"><p>We tested lines, ridges and textured patches, but users were already fluent in dots, from braille to tactile paving. The expert advice was to make dots countable rather than tall: braille dots stand only about 0.5–0.6 mm high.</p></div>
 
-  ${sec("09","The system")}
+  ${sec("08","The system")}
   <div class="sys reveal">
     <div><span>Liner</span><p>Has it started?</p></div><i>→</i>
     <div><span>Pad</span><p>Time to change?</p></div><i>→</i>
@@ -833,7 +843,7 @@ function ownExtra(){
   </div>
   <p class="text reveal">Existing products track periods on a screen or not at all; none tell her by touch. Own. fills that gap. <a class="ext" href="#visual" data-go="visual" data-to="site-own">See the packaging and app →</a></p>
 
-  ${sec("10","Results")}
+  ${sec("09","Results")}
   <div class="ostats three reveal">
     <div><b>~5 min</b><span>for the gate to open for blood, and stay shut for discharge and water.</span></div>
     <div><b>&lt; 5 min</b><span>for liner dots to rise after blood.</span></div>
@@ -841,7 +851,7 @@ function ownExtra(){
   </div>
   <p class="note2 reveal">Tested with blood simulant, not real menstrual fluid.</p>
 
-  ${sec("11","What’s next")}
+  ${sec("10","What’s next")}
   <ul class="olist reveal">
     <li><b>Fully biodegradable:</b> a CMC or starch amplifier and a cellulose backsheet.</li>
     <li><b>An indicator sticker</b> that can be added to standard pads.</li>
@@ -851,7 +861,7 @@ function ownExtra(){
 }
 function about(){const A=ABOUT;
   return `<div class="about-intro">${A.intro.map(t=>`<p>${t}</p>`).join("")}
-      <p class="links"><a href="mailto:mahibhartia@gmail.com">Email</a> / <a href="https://www.linkedin.com/in/mahibhartia" target="_blank" rel="noopener">Linkedin</a> / <a href="https://www.instagram.com/bhartiamahi" target="_blank" rel="noopener">Instagram</a></p></div>
+      <p class="links">${socials()}</p></div>
     <div class="gap"></div>
     <section class="sec reveal"><h2>Experience</h2><div class="rows">${A.experience.map(([y,r,l,d])=>`<div class="row"><span class="yr">${y}</span><div class="what"><b>${r}</b><span>${l}</span>${d?`<p>${d}</p>`:""}</div></div>`).join("")}</div></section>
     <section class="sec compact reveal"><h2>Education</h2><div class="rows">${A.education.map(([y,a,b,c])=>`<div class="row"><span class="yr">${y}</span><div class="what">${a} <b>${b}</b>${c}</div></div>`).join("")}</div></section>
@@ -859,13 +869,20 @@ function about(){const A=ABOUT;
     <section class="sec compact reveal"><h2>Design Practice</h2><div class="rows"><div class="row"><span class="yr"></span><div class="what">${A.practice.join("<br>")}</div></div></div></section>
     <section class="sec reveal"><h2>Publication<br>&amp; Recognition</h2><div class="rows">${A.published.map(([y,t,d])=>`<div class="row"><span class="yr">${y}</span><div class="what">${t}<span class="muted">${d}</span></div></div>`).join("")}${A.recognition.map(([t])=>`<div class="row"><span class="yr"></span><div class="what">${t}</div></div>`).join("")}</div></section>
     <div style="height:14vh"></div>`}
-function resume(){return `<div class="resume reveal"><img src="img/resume-1.jpg" alt="Mahi Bhartia resume"></div>`}
-function footer(){return `<footer><span>© 2026 Mahi Bhartia</span><span><a href="mailto:mahibhartia@gmail.com">Email</a> / <a href="https://www.linkedin.com/in/mahibhartia" target="_blank" rel="noopener">Linkedin</a> / <a href="https://www.instagram.com/bhartiamahi" target="_blank" rel="noopener">Instagram</a></span></footer>`}
+const IC={
+ mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+ li:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.3v.01M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.7V17"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></svg>',
+ cv:'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 8.5h2"/></svg>'};
+const socials=()=>`<span class="socials"><a href="mailto:mahibhartia@gmail.com" aria-label="Email" data-tip="Email">${IC.mail}</a><a href="https://www.linkedin.com/in/mahibhartia" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">${IC.li}</a><a href="https://www.instagram.com/bhartiamahi" target="_blank" rel="noopener" aria-label="Instagram" data-tip="Instagram">${IC.ig}</a><a href="#" data-cv aria-label="Resume" data-tip="Resume">${IC.cv}</a></span>`;
+function openCV(){document.body.classList.add("cvopen")}function closeCV(){document.body.classList.remove("cvopen")}
+function resume(){return `<div class="resume reveal"><img decoding="async" src="img/resume-1.webp" alt="Mahi Bhartia resume"></div>`}
+function footer(){return `<footer><span>© 2026 Mahi Bhartia</span>${socials()}</footer>`}
 
 function render(route){
   let html;
   if(route==="")html=home();else if(route==="visual"||route==="communication")html=comms();else if(route==="about")html=about();
-  else if(route==="resume")html=resume();else if(P[route])html=project(route);else html=home();
+  else if(route==="resume"){html=home();setTimeout(openCV,600)}else if(P[route])html=project(route);else html=home();
   const el=document.createElement("div");el.className="page";el.innerHTML=html+footer();
   const bg=P[route]&&P[route].bg;if(bg){el.dataset.bg=bg;const a=el.querySelector(".proj");if(a){const w=document.createElement("div");w.className="projbg";w.style.background=bg;a.parentNode.insertBefore(w,a);w.appendChild(a);const sp=document.createElement("div");sp.style.height="20vh";w.appendChild(sp);el.style.background=`linear-gradient(${bg},${bg}) top/100% 62px no-repeat,#fff`}}
   return el;
@@ -880,11 +897,12 @@ document.addEventListener("click",e=>{const h=e.target.closest(".hot");if(!h)ret
 const stage=document.getElementById("stage"),bar=document.getElementById("bar");
 let pendingTo=null,current=null,busy=false,route=null;
 
-function setTone(el){const bg=(el&&el.dataset.bg)||"";const w=el&&el.querySelector(".projbg");const past=w&&w.getBoundingClientRect().bottom<62;document.querySelector("header").style.background=(bg&&!past)?bg:"";document.body.style.background=""}
-addEventListener("scroll",()=>{if(current&&!busy)setTone(current)},{passive:true});
+function setTone(el){const bg=(el&&el.dataset.bg)||"";const w=el&&el.querySelector(".projbg");const past=w&&w.getBoundingClientRect().bottom<62;const v=(bg&&!past)?bg:"";if(v!==lastBg){document.querySelector("header").style.background=v;lastBg=v}}
+let ticking=false,lastBg=null;
+addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(current&&!busy)setTone(current);topBtn.classList.toggle("show",scrollY>500)})},{passive:true});
 function setNav(r){const sec=r==="about"||r==="resume"?r:(r==="visual"||COMMS.includes(r))?"visual":"";
   document.querySelectorAll("header nav a").forEach(a=>a.classList.toggle("on",a.dataset.go===sec))}
-function observe(el){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
+function observe(el){const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;fo.unobserve(e.target)}}),{rootMargin:"300px 0px"});el.querySelectorAll("iframe[data-src]").forEach(f=>fo.observe(f));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
 
 function runBar(){return new Promise(res=>{
   bar.style.transition="none";bar.style.opacity="1";bar.style.transform="translateX(-100%)";void bar.offsetWidth;
@@ -910,14 +928,16 @@ async function go(r,push=true){
 }
 
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-cv]")){e.preventDefault();openCV();return}
+  if(e.target.closest(".cvclose")||e.target.classList.contains("cvback")){closeCV();return}
   const a=e.target.closest("[data-go]");if(!a)return;
   e.preventDefault();pendingTo=a.dataset.to||null;go(a.dataset.go);
 });
+addEventListener("keydown",e=>{if(e.key==="Escape")closeCV()});
 addEventListener("popstate",()=>go(location.hash.slice(1),false));
 addEventListener("resize",()=>current&&layoutIndex(current));
 
 const topBtn=document.getElementById("top");
-addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>500),{passive:true});
 topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
 go(location.hash.slice(1),false);
