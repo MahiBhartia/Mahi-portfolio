@@ -276,6 +276,12 @@
   .sec.compact .row .what{border:0;padding-bottom:0;margin-bottom:14px}
   .sec.compact .what b{display:inline}
 
+  /* cursor pill */
+  .cpill{position:fixed;left:0;top:0;z-index:70;pointer-events:none;display:flex;align-items:center;gap:0;background:#fdf78e;color:#111;font-size:14px;font-weight:500;padding:7px 15px;border-radius:2em;white-space:nowrap;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .cpill.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .cpill em{font-style:normal;max-width:0;overflow:hidden;opacity:0;transition:max-width .45s ease .25s,opacity .3s ease .3s,margin .45s ease .25s}
+  .cpill.on em{max-width:70px;opacity:1;margin-left:8px}
+  @media (hover:hover) and (pointer:fine){.thumb{cursor:none}}
   /* socials + resume panel */
   .socials{display:inline-flex;gap:16px;align-items:center}
   .socials a{position:relative;display:inline-flex;color:#111;transition:transform .2s}
@@ -351,6 +357,7 @@
     <a href="#about" data-go="about" data-label="About">About</a>
   </nav>
 </header>
+<div class="cpill" aria-hidden="true"><b></b><em>View →</em></div>
 <div class="cvback"></div>
 <aside class="cvpanel" aria-label="Resume">
   <div class="cvbar"><a class="cvdl" href="Mahi_Bhartia_Resume.pdf" download>Download resume ↓</a><button class="cvclose" aria-label="Close">✕</button></div>
@@ -443,7 +450,7 @@ const ABOUT = {
 const STEPS=[50,25,25,55,30,50,30,50]; // vertical rhythm between thumbs, in vw (measured from the reference)
 function indexHTML(ids){
   return `<div class="index" data-ids="${ids.join(",")}">${ids.map((id,i)=>{const p=P[id];
-    return `<a class="thumb reveal ${i%2?"l":"r"}" href="#${id}" data-go="${id}" aria-label="${p.name}">
+    return `<a class="thumb reveal ${i%2?"l":"r"}" href="#${id}" data-go="${id}" data-name="${p.name}" aria-label="${p.name}">
       <img decoding="async" class="still${p.photo?" photo":""}" src="${p.still}" alt="${p.name}">
       ${p.hov!==p.still?`<img decoding="async" class="hov" src="${p.hov}" alt="">`:""}
     </a>`}).join("")}</div>`;
@@ -940,6 +947,15 @@ addEventListener("resize",()=>current&&layoutIndex(current));
 const topBtn=document.getElementById("top");
 topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const pill=document.querySelector(".cpill"),nm=pill.querySelector("b");let x=0,y=0,px=0,py=0,raf=0,curT=null;
+  const loop=()=>{px+=(x-px)*.22;py+=(y-py)*.22;pill.style.left=px+"px";pill.style.top=py+"px";raf=(Math.abs(x-px)+Math.abs(y-py)>.5)?requestAnimationFrame(loop):0};
+  addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;const t=busy?null:e.target.closest(".thumb[data-name]");
+    if(t!==curT){curT=t;if(t){nm.textContent=t.dataset.name;if(!pill.classList.contains("on")){px=x;py=y}pill.classList.add("on")}else pill.classList.remove("on")}
+    if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+  addEventListener("click",()=>{pill.classList.remove("on");curT=null},true);
+  document.addEventListener("mouseleave",()=>pill.classList.remove("on"));
+}
 go(location.hash.slice(1),false);
 </script>
 </body>
