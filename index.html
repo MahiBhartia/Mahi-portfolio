@@ -428,6 +428,9 @@
   @keyframes hbTw{from{opacity:.35}to{opacity:1}}
   @keyframes hbLg{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
   @keyframes hbTp{to{transform:translateY(2px)}}
+  .shint.top{display:none}
+  @media (max-width:760px){.shint.top{display:block;margin:0 0 10px}.shint.bot{display:none}}
+  @media (hover:none){.thumb::after{content:attr(data-name) "  ·  View \2192";position:absolute;left:12px;bottom:12px;z-index:3;background:#c9d6be;color:#111;font-size:13px;font-weight:500;padding:6px 13px;border-radius:2em;white-space:nowrap;pointer-events:none}}
   .mhb{display:none}
   @media (max-width:899px){
     .hobs{display:none}
@@ -601,6 +604,7 @@ function comms(){
       <div class="shead"><div><h2>${x.name}</h2><p>${x.line}</p></div><div class="slinks">${x.url?`<a class="ext" href="${x.url}" target="_blank" rel="noopener">Visit site ↗</a>`:""}${(x.links||[]).map(([t,u])=>`<a class="ext" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>
       ${x.print?`<p class="sbody">${x.body}</p><div class="pair">${x.pair.map(p=>`<img decoding="async" src="${p}" alt="${x.name}" loading="lazy">`).join("")}</div>
         ${x.more.map(m=>`<img decoding="async" class="wide" src="${m}" alt="${x.name}" loading="lazy">`).join("")}${x.note?`<p class="shint">${x.note}</p>`:""}`:`
+      <p class="shint top">${x.phone?"Try the app: scroll and tap inside the phone":"Scroll inside the window"}</p>
       <div class="srow${x.pack.length?(x.phone?" phonerow":" withpack"):""}">
         ${x.phone?`<div class="phonewrap"><div class="phone"><span class="notch"></span>
           ${!framed?`<iframe data-src="${x.url}" title="${x.name}"></iframe>`
@@ -613,7 +617,7 @@ function comms(){
         </div>`}
         ${x.pack.length?`<div class="pack">${x.pack.map(p=>`<img decoding="async" src="${p}" alt="${x.name} packaging" loading="lazy">`).join("")}<span>${x.packLabel||"Packaging"}</span></div>`:""}
       </div>
-      <p class="shint">${x.phone?"Try the app: scroll and tap inside the phone":"Scroll inside the window"}</p>
+      <p class="shint bot">${x.phone?"Try the app: scroll and tap inside the phone":"Scroll inside the window"}</p>
       ${x.zine?zineHTML(x.zine):""}
       ${x.more?`<div class="more">${x.more.map(m=>`<img decoding="async" src="${m}" alt="${x.name} packaging" loading="lazy">`).join("")}</div>`:""}`}
     </section>`).join("")}</div>`;
