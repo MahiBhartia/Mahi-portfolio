@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3S3C3BF9F5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3S3C3BF9F5',{send_page_view:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahi Bhartia</title>
@@ -1076,6 +1078,8 @@ function resume(){return `<div class="resume reveal"><img decoding="async" src="
 function footer(){return `<footer><span>© 2026 Mahi Bhartia</span>${socials()}</footer>`}
 
 function render(route){
+  try{const nm=route===""?"Home":route==="visual"?"Visual Design":route==="about"?"About":route==="resume"?"Resume":(P[route]?P[route].name:"Home");
+    gtag('event','page_view',{page_title:nm+" | Mahi Bhartia",page_location:location.origin+location.pathname+(route?"#"+route:""),page_path:"/"+(route||"")})}catch(e){}
   let html;
   if(route==="")html=home();else if(route==="visual"||route==="communication")html=comms();else if(route==="about")html=about();
   else if(route==="resume"){html=home();setTimeout(openCV,600)}else if(P[route])html=project(route);else html=home();
@@ -1099,6 +1103,12 @@ addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFr
 function setNav(r){const sec=r==="about"||r==="resume"?r:(r==="visual"||COMMS.includes(r))?"visual":"";
   document.querySelectorAll("header nav a").forEach(a=>a.classList.toggle("on",a.dataset.go===sec))}
 
+document.addEventListener("click",e=>{try{const a=e.target.closest("a,[data-cv]");if(!a)return;let n=null,l=null;
+  if(a.hasAttribute("data-cv"))n="open_resume";else if((a.getAttribute("href")||"").startsWith("mailto:"))n="click_email";
+  else if(/linkedin\.com/.test(a.href))n="click_linkedin";else if(/instagram\.com/.test(a.href))n="click_instagram";
+  else if(/\.pdf$/i.test(a.getAttribute("href")||""))n="download_resume";
+  else if(a.target==="_blank"&&a.href)n="click_external";else if(a.classList.contains("next2"))n="click_crosslink";
+  if(n){l=(a.textContent||a.getAttribute("aria-label")||a.href||"").trim().slice(0,60);gtag("event",n,{link_text:l,link_url:a.href||""})}}catch(_){}},true);
 function playHob(h){if(h.classList.contains("play"))return;h.classList.add("play");setTimeout(()=>h.classList.remove("play"),2400)}
 document.addEventListener("click",e=>{const h=e.target.closest(".hb");if(h)playHob(h)});
 function initHobs(el){if(!matchMedia("(hover:none)").matches)return;const hs=[...el.querySelectorAll(".hb")];if(!hs.length)return;let q=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h=e.target;io.unobserve(h);setTimeout(()=>playHob(h),(q++%3)*350)}}),{threshold:.6});hs.forEach(h=>io.observe(h))}
