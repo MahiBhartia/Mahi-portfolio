@@ -439,6 +439,11 @@
     .tcap em{font-style:normal;font-size:12px;font-weight:600;margin-top:6px;align-self:flex-start;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:1px}
   }
   .index+footer{margin-top:10vh}
+  .tw-c{opacity:0}.tw-c.on{opacity:1}
+  .bigintro.typing mark{background:transparent;transition:background .25s}.bigintro.typing mark.on{background:#c9d6be}
+  .bigintro.typing .chip{opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1)}.bigintro.typing .chip.on{opacity:1;transform:none}
+  .tw-caret{display:inline-block;width:2px;height:.9em;background:#111;margin:0 1px -0.08em;animation:twb .9s steps(1) infinite}
+  @keyframes twb{50%{opacity:0}}
   .iftap{display:none}
   @media (hover:none){.ifhov{display:none}.iftap{display:inline}}
   .mhb{display:none}
@@ -1097,7 +1102,18 @@ function playHob(h){if(h.classList.contains("play"))return;h.classList.add("play
 document.addEventListener("click",e=>{const h=e.target.closest(".hb");if(h)playHob(h)});
 function initHobs(el){if(!matchMedia("(hover:none)").matches)return;const hs=[...el.querySelectorAll(".hb")];if(!hs.length)return;let q=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h=e.target;io.unobserve(h);setTimeout(()=>playHob(h),(q++%3)*350)}}),{threshold:.6});hs.forEach(h=>io.observe(h))}
 function placeMobile(el){el.querySelectorAll(".mslot").forEach(sp=>{const o=el.querySelector('.hobs .hb[aria-label="'+sp.dataset.k+'"]');if(!o){sp.remove();return}const c=o.cloneNode(true);c.removeAttribute("style");c.classList.add("mhb",sp.dataset.s);c.classList.toggle("fl",sp.dataset.s!=="l");c.style.width=sp.dataset.w+"vw";c.style.setProperty("--r",sp.dataset.r+"deg");sp.replaceWith(c)})}
-function observe(el){placeMobile(el);initHobs(el);const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;fo.unobserve(e.target)}}),{rootMargin:"300px 0px"});el.querySelectorAll("iframe[data-src]").forEach(f=>fo.observe(f));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
+let typedOnce=false;
+function typeIntro(el){const h=el.querySelector(".bigintro");if(!h||typedOnce||matchMedia("(prefers-reduced-motion:reduce)").matches)return;typedOnce=true;
+  const units=[];const wrap=(node,parentMark)=>{[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();for(const ch of n.textContent){const sp=document.createElement("span");sp.className="tw-c";sp.textContent=ch;f.appendChild(sp);units.push({el:sp,mark:parentMark})}n.replaceWith(f)}
+    else if(n.classList&&n.classList.contains("chip")){units.push({el:n,chip:1})}
+    else if(n.tagName==="MARK"){wrap(n,n)}});};
+  wrap(h,null);h.classList.add("typing");const caret=document.createElement("span");caret.className="tw-caret";
+  let i=0;const step=()=>{if(i>=units.length){setTimeout(()=>{caret.remove();h.classList.remove("typing")},900);return}
+    const u=units[i++];u.el.classList.add("on");if(u.mark)u.mark.classList.add("on");u.el.after(caret);
+    const ch=u.el.textContent;setTimeout(step,u.chip?260:(/[.,]/.test(ch)?220:(ch===" "?40:32)))};
+  setTimeout(step,500)}
+function observe(el){placeMobile(el);initHobs(el);typeIntro(el);const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;fo.unobserve(e.target)}}),{rootMargin:"300px 0px"});el.querySelectorAll("iframe[data-src]").forEach(f=>fo.observe(f));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
 
 function runBar(){return new Promise(res=>{
   bar.style.transition="none";bar.style.opacity="1";bar.style.transform="translateX(-100%)";void bar.offsetWidth;
