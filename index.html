@@ -438,6 +438,8 @@
     .tcap i{font-style:normal;font-size:12px;line-height:1.35;opacity:.9}
     .tcap em{font-style:normal;font-size:12px;font-weight:600;margin-top:6px;align-self:flex-start;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:1px}
   }
+  .iftap{display:none}
+  @media (hover:none){.ifhov{display:none}.iftap{display:inline}}
   .mhb{display:none}
   @media (max-width:899px){
     .hobs{display:none}
@@ -668,7 +670,7 @@ function deckExtra(){
   <p class="credit">Moodboard images: Nothing and CMF by Nothing.</p>
 
   <h3 class="sub reveal">Inside the DECK</h3>
-  <p class="hint reveal">Hover over a part.</p>
+  <p class="hint reveal"><span class="ifhov">Hover over a part.</span><span class="iftap">Tap a part.</span></p>
   <div class="explode reveal" id="explode">
     <div class="zoom"><img decoding="async" src="img/nd-exploded.webp" alt="Semi-exploded view of Nothing Deck">
     ${HOTS.map(([x,y,t,d],i)=>`<button class="hot" style="left:${x*100}%;top:${y*100}%" data-i="${i}" aria-label="${t}"><i></i><span class="tip ${x>.6?"left":""}"><b>${t}</b>${d}</span></button>`).join("")}
@@ -890,7 +892,7 @@ function ownExtra(){
     <div><b>3.92M</b><span>women in the US have vision loss that glasses can’t fix.</span></div>
     <div><b>2025</b><span>A study found visually impaired girls couldn’t tell when their period started, or how heavy it was.</span></div>
   </div>
-  <p class="src reveal">Sources: CDC Vision and Eye Health Surveillance System, 2024 estimates; [2025 study].</p>
+  <p class="src reveal">Source: CDC Vision and Eye Health Surveillance System, 2024 estimates.</p>
 
   ${sec("02","Early directions")}
   <p class="lab reveal">Focus Group Findings</p>
