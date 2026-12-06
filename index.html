@@ -348,54 +348,58 @@
 
   /* hobby doodles */
   .about-top{position:relative}
-  .hobs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;width:88vw;margin:36px auto 0}
-  .hb{width:118px;flex:none}
+  .hobs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2vw;width:90vw;margin:28px auto 0}
+  .hb{width:min(27vw,120px);flex:none;transform:translateY(var(--dy,0)) rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent;cursor:pointer}
+  .hb:nth-child(1){--r:-4deg;--dy:6px}.hb:nth-child(2){--r:3deg;--dy:-10px}.hb:nth-child(3){--r:-2deg;--dy:8px}
+  .hb:nth-child(4){--r:4deg;--dy:-4px}.hb:nth-child(5){--r:-3deg;--dy:10px}.hb:nth-child(6){--r:2deg;--dy:-8px}
+  .hb:nth-child(7){--r:-1deg;--dy:4px}.hb:nth-child(8){--r:5deg;--dy:-6px}.hb:nth-child(9){--r:-4deg;--dy:8px}
+  .hb:nth-child(10){--r:3deg;--dy:-4px;margin-left:8vw}.hb:nth-child(11){--r:-3deg;--dy:10px;margin-right:6vw}
   .hb svg{display:block;width:100%;height:auto;overflow:visible}
   .hb.fl svg{transform:scaleX(-1)}
   @media (min-width:900px){
     .about-top{min-height:760px}
     .about-top+.gap{height:0}
     .hobs{position:absolute;inset:0;width:auto;margin:0;display:block;pointer-events:none}
-    .hb{position:absolute;pointer-events:auto;transform:translate(-50%,-50%)}
+    .hb{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);margin:0!important;cursor:default}
   }
   .hbd *,.hb .k *{fill:none;stroke:#1b1b1b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
   .hbd .f,.hb .k .f{fill:#1b1b1b}.hbd .s,.hb .k .s{fill:#C9D6BE}.hbd .sl,.hb .k .sl{stroke:#9DB08C;stroke-width:5}.hbd .nf,.hb .k .nf{fill:#FAF9F6}.hbd .bl,.hb .k .bl{fill:#F0C2B8;stroke:none}.hbd .tm,.hb .k .tm{fill:#E59C98}.hbd .gd,.hb .k .gd{fill:#E8CF8F}.hbd .ht,.hb .k .ht{fill:#9DB08C;stroke:none}.hbd .hl,.hb .k .hl{fill:#FAF9F6;stroke:none}
   .hb g{transform-box:view-box}
   .hb .o0{opacity:0}
-  .hb:hover .q-bob{animation:hbBob .45s ease-in-out infinite alternate}
-  .hb:hover .q-la{transform-origin:106px 126px;animation:hbSw .45s ease-in-out infinite alternate}
-  .hb:hover .q-lb{transform-origin:118px 126px;animation:hbSw .45s ease-in-out infinite alternate-reverse}
-  .hb:hover .q-tilt{transform-origin:64px 166px;animation:hbTl .45s ease-in-out infinite alternate}
-  .hb:hover .q-plane{animation:hbPf 1.6s ease-in-out infinite}
-  .hb:hover .q-spin{transform-origin:160px 170px;animation:hbSp 1.1s linear infinite}
-  .hb:hover .q-nod{transform-origin:100px 122px;animation:hbNd .38s ease-in-out infinite alternate}
-  .hb:hover .q-peace{transform-origin:116px 130px;animation:hbPc .38s ease-in-out infinite alternate}
-  .hb:hover .q-n1{animation:hbFl 1.3s ease-out infinite}
-  .hb:hover .q-n2{animation:hbFl 1.3s ease-out .45s infinite}
-  .hb:hover .q-n3{animation:hbFl 1.3s ease-out .9s infinite}
-  .hb:hover .q-bow{animation:hbBw .5s ease-in-out infinite alternate}
-  .hb:hover .q-flash{transform-origin:156px 72px;animation:hbFs 1.4s ease-out infinite}
-  .hb:hover .q-cam{animation:hbCk 1.4s ease-out infinite}
-  .hb:hover .q-jab{animation:hbJb 1s ease-in-out infinite}
-  .hb:hover .q-bag{transform-origin:160px 12px;animation:hbBg 1s ease-in-out infinite}
-  .hb:hover .q-rock{transform-origin:100px 160px;animation:hbRk 1.1s ease-in-out infinite alternate}
-  .hb:hover .q-sea{animation:hbSe 1.4s linear infinite}
-  .hb:hover .q-sway{transform-origin:100px 180px;animation:hbSy .55s ease-in-out infinite alternate}
-  .hb:hover .q-skirt{transform-origin:100px 104px;animation:hbSk .55s ease-in-out infinite alternate}
-  .hb:hover .q-tongue{transform-box:fill-box;transform-origin:0% 30%;animation:hbLk .35s ease-in-out infinite alternate}
-  .hb:hover .q-plate{transform-origin:128px 92px;animation:hbPt .7s ease-in-out infinite alternate}
-  .hb:hover .q-shine{animation:hbSh 1.4s ease-out infinite}
-  .hb:hover .q-tray{transform-origin:110px 136px;animation:hbTr .9s ease-in-out infinite alternate}
-  .hb:hover .q-steam{animation:hbSm 1.2s ease-in-out infinite}
-  .hb:hover .q-flour{animation:hbFr 1.4s ease-out infinite}
-  .hb:hover .q-g1{transform-origin:90px 104px;animation:hbC1 1.1s ease-in-out infinite}
-  .hb:hover .q-g2{transform-origin:110px 104px;animation:hbC2 1.1s ease-in-out infinite}
-  .hb:hover .q-lights circle{animation:hbTw .5s ease-in-out infinite alternate}
-  .hb:hover .q-lights circle:nth-child(even){animation-delay:.25s}
-  .hb:hover .q-laL{transform-origin:52px 120px;animation:hbLg .35s ease-in-out infinite alternate}
-  .hb:hover .q-laR{transform-origin:148px 120px;animation:hbLg .35s ease-in-out .15s infinite alternate}
-  .hb:hover .q-type{animation:hbTp .18s ease-in-out infinite alternate}
-  .hb:hover .q-idea{transform-origin:84px 30px;animation:hbSh 1.4s ease-out infinite}
+  :is(.hb:hover,.hb.play) .q-bob{animation:hbBob .45s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-la{transform-origin:106px 126px;animation:hbSw .45s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-lb{transform-origin:118px 126px;animation:hbSw .45s ease-in-out infinite alternate-reverse}
+  :is(.hb:hover,.hb.play) .q-tilt{transform-origin:64px 166px;animation:hbTl .45s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-plane{animation:hbPf 1.6s ease-in-out infinite}
+  :is(.hb:hover,.hb.play) .q-spin{transform-origin:160px 170px;animation:hbSp 1.1s linear infinite}
+  :is(.hb:hover,.hb.play) .q-nod{transform-origin:100px 122px;animation:hbNd .38s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-peace{transform-origin:116px 130px;animation:hbPc .38s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-n1{animation:hbFl 1.3s ease-out infinite}
+  :is(.hb:hover,.hb.play) .q-n2{animation:hbFl 1.3s ease-out .45s infinite}
+  :is(.hb:hover,.hb.play) .q-n3{animation:hbFl 1.3s ease-out .9s infinite}
+  :is(.hb:hover,.hb.play) .q-bow{animation:hbBw .5s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-flash{transform-origin:156px 72px;animation:hbFs 1.4s ease-out infinite}
+  :is(.hb:hover,.hb.play) .q-cam{animation:hbCk 1.4s ease-out infinite}
+  :is(.hb:hover,.hb.play) .q-jab{animation:hbJb 1s ease-in-out infinite}
+  :is(.hb:hover,.hb.play) .q-bag{transform-origin:160px 12px;animation:hbBg 1s ease-in-out infinite}
+  :is(.hb:hover,.hb.play) .q-rock{transform-origin:100px 160px;animation:hbRk 1.1s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-sea{animation:hbSe 1.4s linear infinite}
+  :is(.hb:hover,.hb.play) .q-sway{transform-origin:100px 180px;animation:hbSy .55s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-skirt{transform-origin:100px 104px;animation:hbSk .55s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-tongue{transform-box:fill-box;transform-origin:0% 30%;animation:hbLk .35s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-plate{transform-origin:128px 92px;animation:hbPt .7s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-shine{animation:hbSh 1.4s ease-out infinite}
+  :is(.hb:hover,.hb.play) .q-tray{transform-origin:110px 136px;animation:hbTr .9s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-steam{animation:hbSm 1.2s ease-in-out infinite}
+  :is(.hb:hover,.hb.play) .q-flour{animation:hbFr 1.4s ease-out infinite}
+  :is(.hb:hover,.hb.play) .q-g1{transform-origin:90px 104px;animation:hbC1 1.1s ease-in-out infinite}
+  :is(.hb:hover,.hb.play) .q-g2{transform-origin:110px 104px;animation:hbC2 1.1s ease-in-out infinite}
+  :is(.hb:hover,.hb.play) .q-lights circle{animation:hbTw .5s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-lights circle:nth-child(even){animation-delay:.25s}
+  :is(.hb:hover,.hb.play) .q-laL{transform-origin:52px 120px;animation:hbLg .35s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-laR{transform-origin:148px 120px;animation:hbLg .35s ease-in-out .15s infinite alternate}
+  :is(.hb:hover,.hb.play) .q-type{animation:hbTp .18s ease-in-out infinite alternate}
+  :is(.hb:hover,.hb.play) .q-idea{transform-origin:84px 30px;animation:hbSh 1.4s ease-out infinite}
   @keyframes hbBob{to{transform:translateY(-3px)}}
   @keyframes hbSw{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
   @keyframes hbTl{from{transform:rotate(-4deg)}to{transform:rotate(3deg)}}
@@ -424,6 +428,13 @@
   @keyframes hbTw{from{opacity:.35}to{opacity:1}}
   @keyframes hbLg{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
   @keyframes hbTp{to{transform:translateY(2px)}}
+  .mhb{display:none}
+  @media (max-width:899px){
+    .hobs{display:none}
+    .about-intro .mhb{display:block;float:right;margin:-4px -3vw 6px 8px;transform:rotate(var(--r,0deg))}
+    .about-intro .mhb.l{float:left;margin:-2px 8px 6px -3vw}
+    .about-intro .mhb.c{float:none;margin:-40px 0 10px 4vw}
+  }
   @media (prefers-reduced-motion:reduce){.hb *{animation:none!important}}
   @media (min-width:900px){.hb{left:var(--x);top:var(--y);width:max(var(--s),var(--p))}}
   @media (min-width:900px) and (max-width:1379px){.hb[aria-label="Licking the plate clean"]{left:82%;top:330px}}
@@ -947,8 +958,9 @@ function ownExtra(){
   </ul>`;
 }
 function about(){const A=ABOUT;
-  return `<div class="about-top"><div class="about-intro">${A.intro.map(t=>`<p>${t}</p>`).join("")}
-      <p class="links">${socials()}</p></div>${HOBS}</div>
+  const sl=(k,side,w,r)=>`<span class="mslot" data-k="${k}" data-s="${side}" data-w="${w}" data-r="${r}"></span>`;
+  return `<div class="about-top"><div class="about-intro">${sl("Sailing","c",30,-3)}${sl("House music","r",27,4)}<p>${A.intro[0]}</p>${sl("Working at a café","l",30,-3)}<p>${A.intro[1]}</p>
+      <p class="links">${socials()}</p>${sl("Boxing","l",28,-3)}${sl("Travel","r",28,3)}<div style="clear:both"></div></div>${HOBS}</div>
     <div class="gap"></div>
     <section class="sec reveal"><h2>Experience</h2><div class="rows">${A.experience.map(([y,r,l,d])=>`<div class="row"><span class="yr">${y}</span><div class="what"><b>${r}</b><span>${l}</span>${d?`<p>${d}</p>`:""}</div></div>`).join("")}</div></section>
     <section class="sec compact reveal"><h2>Education</h2><div class="rows">${A.education.map(([y,a,b,c])=>`<div class="row"><span class="yr">${y}</span><div class="what">${a} <b>${b}</b>${c}</div></div>`).join("")}</div></section>
@@ -1065,7 +1077,12 @@ let ticking=false,lastBg=null;
 addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(current&&!busy)setTone(current);topBtn.classList.toggle("show",scrollY>500)})},{passive:true});
 function setNav(r){const sec=r==="about"||r==="resume"?r:(r==="visual"||COMMS.includes(r))?"visual":"";
   document.querySelectorAll("header nav a").forEach(a=>a.classList.toggle("on",a.dataset.go===sec))}
-function observe(el){const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;fo.unobserve(e.target)}}),{rootMargin:"300px 0px"});el.querySelectorAll("iframe[data-src]").forEach(f=>fo.observe(f));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
+
+function playHob(h){if(h.classList.contains("play"))return;h.classList.add("play");setTimeout(()=>h.classList.remove("play"),2400)}
+document.addEventListener("click",e=>{const h=e.target.closest(".hb");if(h)playHob(h)});
+function initHobs(el){if(!matchMedia("(hover:none)").matches)return;const hs=[...el.querySelectorAll(".hb")];if(!hs.length)return;let q=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h=e.target;io.unobserve(h);setTimeout(()=>playHob(h),(q++%3)*350)}}),{threshold:.6});hs.forEach(h=>io.observe(h))}
+function placeMobile(el){el.querySelectorAll(".mslot").forEach(sp=>{const o=el.querySelector('.hobs .hb[aria-label="'+sp.dataset.k+'"]');if(!o){sp.remove();return}const c=o.cloneNode(true);c.removeAttribute("style");c.classList.add("mhb",sp.dataset.s);c.classList.toggle("fl",sp.dataset.s!=="l");c.style.width=sp.dataset.w+"vw";c.style.setProperty("--r",sp.dataset.r+"deg");sp.replaceWith(c)})}
+function observe(el){placeMobile(el);initHobs(el);const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;fo.unobserve(e.target)}}),{rootMargin:"300px 0px"});el.querySelectorAll("iframe[data-src]").forEach(f=>fo.observe(f));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});el.querySelectorAll(".reveal").forEach(r=>io.observe(r))}
 
 function runBar(){return new Promise(res=>{
   bar.style.transition="none";bar.style.opacity="1";bar.style.transform="translateX(-100%)";void bar.offsetWidth;
