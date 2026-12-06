@@ -430,7 +430,14 @@
   @keyframes hbTp{to{transform:translateY(2px)}}
   .shint.top{display:none}
   @media (max-width:760px){.shint.top{display:block;margin:0 0 10px}.shint.bot{display:none}}
-  @media (hover:none){.thumb::after{content:attr(data-name) "  ·  View \2192";position:absolute;left:12px;bottom:12px;z-index:3;background:#c9d6be;color:#111;font-size:13px;font-weight:500;padding:6px 13px;border-radius:2em;white-space:nowrap;pointer-events:none}}
+  .tcap{display:none}
+  @media (hover:none){
+    .thumb{overflow:hidden}
+    .tcap{display:flex;flex-direction:column;gap:2px;position:absolute;left:0;right:0;bottom:0;z-index:3;padding:40px 14px 12px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,.28) 55%,rgba(0,0,0,0));pointer-events:none;border-radius:0 0 inherit inherit}
+    .tcap b{font-size:16px;font-weight:600;line-height:1.2}
+    .tcap i{font-style:normal;font-size:12px;line-height:1.35;opacity:.9}
+    .tcap em{font-style:normal;font-size:12px;font-weight:600;margin-top:6px;align-self:flex-start;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:1px}
+  }
   .mhb{display:none}
   @media (max-width:899px){
     .hobs{display:none}
@@ -470,27 +477,27 @@ const PRODUCT = ["own","deck","eggs","sip","kaafi"];
 const COMMS   = ["own-id","own-app","eggs-web","deck-ui"];
 
 const P = {
-  own:{name:"Own.",bg:"#f3f1ec",still:"img/own-home.webp",photo:true,hov:"img/own-home-hov.webp",hero:"img/own-hero.webp",logo:"img/own-logo.png",
+  own:{tagline:"Tactile period care for visually impaired women",name:"Own.",bg:"#f3f1ec",still:"img/own-home.webp",photo:true,hov:"img/own-home-hov.webp",hero:"img/own-hero.webp",logo:"img/own-logo.png",
     team:"Team: Mahi Bhartia, Kimaaya Khanduja",when:"6 weeks",tags:"Research / Material Science / Prototyping / CAD / UI/UX",
     text:["A tactile liner, pad and app that let visually impaired women manage their periods on their own. The liner tells her when her period has started; the pad tells her when it’s time to change. Both answer by touch, with raised dots she can feel from outside her underwear."],
     figs:[],extra:()=>ownExtra()},
-  deck:{name:"Nothing Deck",bg:"#d8d7d6",still:"img/nd-hero1.webp",photo:true,hov:"img/nd-hero3.webp",hero:"img/nd-hero1.webp",
+  deck:{tagline:"A speaker that splits in two, so you can DJ anywhere",name:"Nothing Deck",bg:"#d8d7d6",still:"img/nd-hero1.webp",photo:true,hov:"img/nd-hero3.webp",hero:"img/nd-hero1.webp",
     team:"Team: Mahi Bhartia, Justin Miller",when:"3 weeks · Concept for Nothing (unaffiliated)",tags:"Research / Prototyping / UI/UX — Fusion, Blender, Figma, Visual Studio Code",
     text:["Charge it. Split it. Play it.",
           "Nothing Deck lives on your nightstand or desk. Drop any wireless-charging device on it and it starts charging. Place your phone there and a custom browser interface opens, so you can play separate songs on each speaker, mix them, or run both as a pair for a little weekend DJ-ing.",
           "Heading out, the speakers come off the charger as portable Bluetooth speakers, and the charger itself can travel with you. A manufacturing-first concept: the whole deck needs only two SKUs."],
     figs:[["img/nd-hero2.webp","Two speakers, one charger. The same speaker, rotated, sits on either end."]],
     extra:()=>deckExtra()},
-  kaafi:{name:"Kaafi",bg:"#dbe6ed",still:"img/kf-home.webp",photo:true,hov:"img/kf-hov2.webp",hero:"img/kf-hero.webp",cutHero:true,
+  kaafi:{tagline:"A portable French press for life on the move",name:"Kaafi",bg:"#dbe6ed",still:"img/kf-home.webp",photo:true,hov:"img/kf-hov2.webp",hero:"img/kf-hero.webp",cutHero:true,
     team:"",when:"14 weeks",tags:"Research / CAD / 3D Modelling / Rendering / Manufacturing",
     text:["Kaafi is a portable French press designed for life on the move. It lets you brew a full-bodied cup anywhere, anytime. Kaafi makes sure your perfect brew is always within reach, no matter where your day takes you.",
           "Unlike current French presses that either require additional equipment or a downgrade to drinking instant coffee, Kaafi is designed to brew and sip, all together. It keeps your coffee hotter for longer and combines a sustainable design with a leak-proof and portable form for on-the-go users."],
     figs:[],extra:()=>kaafiExtra()},
-  eggs:{bg:"#dfe6d4",name:"Eggsplorers",still:"img/eg-village.webp",photo:true,hov:"img/eg-p-closed.webp",hero:"img/eg-p-open-top.webp",logo:"img/eg-logo.jpg",
+  eggs:{tagline:"A DIY eco kit that turns eggshells into modelling dough",bg:"#dfe6d4",name:"Eggsplorers",still:"img/eg-village.webp",photo:true,hov:"img/eg-p-closed.webp",hero:"img/eg-p-open-top.webp",logo:"img/eg-logo.jpg",
     team:"Something Old Something New · Product Design Studio 3 · Prof. Jessica Fugler",when:"Duration: 10 weeks",tags:"Research / Material Science / Prototyping / CAD / Packaging / UI/UX",metaDark:true,logoBig:true,
     text:["A DIY eco STEM kit for kids 7+ that turns eggshell waste into a compostable modelling dough. Kids spin the egg, mould their pieces and build a tiny eco-village, learning how materials transform along the way."],
     figs:[],extra:()=>eggsExtra()},
-  sip:{name:"Sip Safe",bg:"#ece5da",still:"img/ss-read.webp",photo:true,hov:"img/ss-hov.webp",hero:"img/ss-home.webp",
+  sip:{tagline:"A discreet drink tester for nights out",name:"Sip Safe",bg:"#ece5da",still:"img/ss-read.webp",photo:true,hov:"img/ss-hov.webp",hero:"img/ss-home.webp",
     team:"",when:"Duration: 14 weeks",tags:"Research / Prototyping / 3D Modelling / Rendering / Testing",
     text:["A discreet drink tester disguised as a cocktail stirrer and lollipop. It sits in your glass like any other drink accessory, or on your finger. If you’re unsure about your drink, dip the tip: if the colour changes, your drink has been tampered with.",
           "Sip Safe is packaged like a tampon, so it slips into any bag without a second glance. The lollipop is made with electrolytes, so even when your drink is safe, it helps you stay hydrated. It works quietly in the background, blending into Gen Z rave culture, wherever the night takes you."],
@@ -547,6 +554,7 @@ function indexHTML(ids){
     return `<a class="thumb reveal ${i%2?"l":"r"}" href="#${id}" data-go="${id}" data-name="${p.name}" aria-label="${p.name}">
       <img decoding="async" class="still${p.photo?" photo":""}" src="${p.still}" alt="${p.name}">
       ${p.hov!==p.still?`<img decoding="async" class="hov" src="${p.hov}" alt="">`:""}
+      <span class="tcap"><b>${p.name}</b><i>${p.tagline||""}</i><em>View project →</em></span>
     </a>`}).join("")}</div>`;
 }
 function layoutIndex(root){
