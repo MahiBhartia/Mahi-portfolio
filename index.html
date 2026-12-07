@@ -617,7 +617,7 @@ document.addEventListener("click",e=>{
 });
 function comms(){
   const framed=IN_CLAUDE;
-  return `<p class="intro">Visual Design: websites, interfaces, print and the packaging that goes with products I design</p>
+  return `<p class="intro">Visual Design: websites, interfaces, print and packaging for the products I design</p>
   <div class="sites">${SITES.map(x=>`
     <section class="site reveal" id="site-${x.name.toLowerCase().replace(/[^a-z]/g,"").slice(0,8)}">
       <div class="shead"><div><h2>${x.name}</h2><p>${x.line}</p></div><div class="slinks">${x.url?`<a class="ext" href="${x.url}" target="_blank" rel="noopener">Visit site ↗</a>`:""}${(x.links||[]).map(([t,u])=>`<a class="ext" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>
